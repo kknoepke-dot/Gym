@@ -443,6 +443,25 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     <div class="dock"><button type="button" class="primary" id="pick-go">Los geht's</button></div>
   </section>
 
+  <!-- NACHTRAGEN -->
+  <section class="screen" id="scr-bf" aria-label="Training nachtragen" hidden>
+    <div class="bar"><button type="button" class="back" id="back-bf" aria-label="Zurück">‹</button><h2>Training nachtragen</h2><span></span></div>
+    <p class="muted" id="bf-sub" style="text-align:center"></p>
+    <section class="card" aria-label="Zeiten und Bewertung">
+      <h2>Zeiten und Bewertung <span class="small muted">(optional)</span></h2>
+      <div class="grid2">
+        <div class="field"><label for="bf-start">Beginn</label><input id="bf-start" type="time"></div>
+        <div class="field"><label for="bf-end">Ende</label><input id="bf-end" type="time"></div>
+      </div>
+      <p class="small muted" style="margin:10px 0 6px">Bewertung 0 bis 10 (nur zusammen mit Beginn und Ende)</p>
+      <div class="rate" id="bf-rate" role="group" aria-label="Bewertung des Trainings von 0 bis 10"></div>
+    </section>
+    <div class="screen" id="bf-list"></div>
+    <button type="button" class="btn block" id="bf-add">+ Übung hinzufügen</button>
+    <p class="msg" id="bf-msg" role="alert"></p>
+    <div class="dock"><button type="button" class="primary" id="bf-save">Training speichern</button></div>
+  </section>
+
   <!-- TRAINING -->
   <section class="screen" id="scr-session" aria-label="Training" hidden>
     <div class="bar"><button type="button" class="back" id="back-session" aria-label="Zur Startseite">‹</button><h2 id="session-title">Training</h2><span class="tm js-timer" id="session-timer"></span></div>
@@ -739,7 +758,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     settings: { restSec: 90, sound: true, awake: true, v: SETTINGS_V }, rest: null,
     day: dayKey(now0), dayAuto: true, screen: 'home', tab: 'home', back: 'home',
     range: 7, calY: now0.getFullYear(), calM: now0.getMonth(),
-    ex: null, draft: {}, nsets: {}, pick: { sel: [], cats: [], mode: 'new' }, planCats: { gym: [], home: [] }
+    ex: null, draft: {}, nsets: {}, pick: { sel: [], cats: [], mode: 'new' }, planCats: { gym: [], home: [] }, bf: null
   };
   var newPhoto = '';
 
@@ -1132,9 +1151,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   }
 
   /* ---------- Navigation ---------- */
-  var SCREENS = ['home', 'choose', 'pick', 'session', 'ex', 'day', 'cal', 'stats', 'settings'];
-  var NO_TABBAR = { choose: 1, pick: 1, session: 1, ex: 1 };
-  var TAB_OF = { home: 'home', choose: 'home', pick: 'home', session: 'home', ex: 'home', day: 'home', cal: 'cal', stats: 'stats', settings: 'settings' };
+  var SCREENS = ['home', 'choose', 'pick', 'session', 'ex', 'day', 'cal', 'stats', 'settings', 'bf'];
+  var NO_TABBAR = { choose: 1, pick: 1, session: 1, ex: 1, bf: 1 };
+  var TAB_OF = { home: 'home', choose: 'home', pick: 'home', session: 'home', ex: 'home', day: 'home', cal: 'cal', stats: 'stats', settings: 'settings', bf: 'home' };
   function go(name, opts) {
     opts = opts || {};
     state.screen = name;
@@ -1160,6 +1179,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     else if (s === 'cal') renderCal();
     else if (s === 'stats') renderStats();
     else if (s === 'settings') renderSettings();
+    else if (s === 'bf') renderBf();
   }
   function renderAll() { renderScreen(); }
 
@@ -1333,6 +1353,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     CATS.forEach(function (c) { if (pk.cats.indexOf(c[0]) >= 0) want = want.concat(c[2]); });
     var list = machines().filter(function (m) {
       if (pk.mode === 'add' && inSession.indexOf(m.id) >= 0) return false;
+      if (pk.mode === 'bf' && state.bf && state.bf.items.some(function (x) { return x.m === m.id; })) return false;
       return !want.length || m.primary.some(function (g) { return want.indexOf(g) >= 0; });
     });
     var box = $('pick-list');
@@ -1350,7 +1371,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     }));
     var go_ = $('pick-go');
     go_.disabled = !pk.sel.length;
-    go_.textContent = (pk.mode === 'add' ? 'Hinzufügen' : 'Training starten') + (pk.sel.length ? ' (' + pk.sel.length + ')' : '');
+    go_.textContent = (pk.mode === 'new' ? 'Training starten' : 'Hinzufügen') + (pk.sel.length ? ' (' + pk.sel.length + ')' : '');
   }
 
   /* ---------- Training: Liste der Übungen ---------- */
@@ -1547,6 +1568,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
           toast('Zeiten gespeichert');
         }
       })));
+    if (!(d.start && !d.end && isToday)) {
+      parts.push(h('button', { type: 'button', class: 'btn block', style: 'margin-top:10px', text: 'Training nachtragen', onclick: function () {
+        state.bf = { day: k, items: [], start: '', end: '', rating: null };
+        state.pick = { sel: [], cats: [], mode: 'bf' };
+        go('pick');
+      } }));
+    }
     box.replaceChildren.apply(box, parts);
   }
 
@@ -1651,6 +1679,94 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       if (kind === 'gym') state.plan = old; else state.planHome = old;
       saveLocal();
     });
+  }
+
+  /* ---------- Training nachtragen ---------- */
+  function mkBf(mid) {
+    var m = machineById(mid), bf = state.bf, last = lastSession(mid, bf.day), p = planFor(mid);
+    var src = last ? last.sets[last.sets.length - 1] : p, d = defaults(m, src);
+    var n = last ? Math.min(12, last.sets.length) : (p ? p.sets : 3), sets = [];
+    for (var i = 0; i < n; i++) sets.push({ reps: String(d.reps), kg: fmt(d.kg) });
+    return { m: mid, sets: sets };
+  }
+  function renderBf() {
+    var bf = state.bf;
+    if (!bf) { go('day'); return; }
+    $('bf-sub').textContent = dayLong(bf.day);
+    if (document.activeElement !== $('bf-start')) $('bf-start').value = bf.start;
+    if (document.activeElement !== $('bf-end')) $('bf-end').value = bf.end;
+    var rate = $('bf-rate'), btns = [];
+    for (var i = 0; i <= 10; i++) {
+      (function (n) {
+        btns.push(h('button', { type: 'button', 'aria-pressed': bf.rating === n ? 'true' : 'false', text: String(n), onclick: function () { bf.rating = bf.rating === n ? null : n; renderBf(); } }));
+      })(i);
+    }
+    rate.replaceChildren.apply(rate, btns);
+    var box = $('bf-list');
+    if (!bf.items.length) { box.replaceChildren(h('p', { class: 'empty', text: 'Noch keine Übung. Tippe auf „Übung hinzufügen“.' })); return; }
+    box.replaceChildren.apply(box, bf.items.map(function (it, ix) {
+      var m = machineById(it.m), mode = modeOf(m), cols = mode === 'weight' ? 2 : 1;
+      var head = h('div', { class: 'srow hd', style: '--cols:' + cols }, h('span', { text: 'Satz' }),
+        h('span', { text: mode === 'time' ? 'Sekunden' : 'Wdh.' }), mode === 'weight' ? h('span', { text: m.db ? 'kg je Hantel' : 'kg' }) : null, h('span'));
+      var rows = it.sets.map(function (s, si) {
+        var rin = h('input', { class: 'cell', type: 'text', inputmode: 'numeric', autocomplete: 'off', 'aria-label': 'Satz ' + (si + 1) + ' ' + (mode === 'time' ? 'Sekunden' : 'Wiederholungen') });
+        rin.value = s.reps;
+        rin.addEventListener('input', function () { s.reps = rin.value; rin.setAttribute('aria-invalid', 'false'); });
+        var kin = null;
+        if (mode === 'weight') {
+          kin = h('input', { class: 'cell', type: 'text', inputmode: 'decimal', autocomplete: 'off', 'aria-label': 'Satz ' + (si + 1) + ' Gewicht in kg' });
+          kin.value = s.kg;
+          kin.addEventListener('input', function () { s.kg = kin.value; kin.setAttribute('aria-invalid', 'false'); });
+        }
+        return h('div', { class: 'srow', style: '--cols:' + cols },
+          h('span', { class: 'n', text: String(si + 1) }), rin, kin,
+          h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Satz ' + (si + 1) + ' entfernen', text: '×', onclick: function () { it.sets.splice(si, 1); renderBf(); } }));
+      });
+      return h('section', { class: 'card' },
+        h('div', { class: 'exhead' }, photoEl(m, 'photo'), h('div', null, h('h3', { text: mLabel(m) }))),
+        h('div', { class: 'stable' }, head, rows),
+        h('div', { class: 'setctl' },
+          h('button', { type: 'button', 'aria-label': 'Satz hinzufügen', text: '+', onclick: function () {
+            var l = it.sets[it.sets.length - 1] || { reps: '12', kg: '20' };
+            if (it.sets.length < 12) it.sets.push({ reps: l.reps, kg: l.kg });
+            renderBf();
+          } }),
+          h('span', { text: it.sets.length + (it.sets.length === 1 ? ' Satz' : ' Sätze') })),
+        h('div', { style: 'text-align:center;margin-top:6px' },
+          h('button', { type: 'button', class: 'linkbtn', text: 'Übung entfernen', onclick: function () { bf.items.splice(ix, 1); renderBf(); } })));
+    }));
+  }
+  function saveBf() {
+    var bf = state.bf, msg = $('bf-msg'), ents = [], bad = false;
+    msg.textContent = '';
+    var tS = $('bf-start').value, tE = $('bf-end').value, s0 = null, e0 = null;
+    if (!bf.items.length) { msg.textContent = 'Bitte mindestens eine Übung hinzufügen.'; return; }
+    if (tS || tE || bf.rating != null) {
+      if (!tS || !tE) { msg.textContent = 'Für Zeiten und Bewertung bitte Beginn und Ende eintragen.'; return; }
+      s0 = new Date(bf.day + 'T' + tS + ':00'); e0 = new Date(bf.day + 'T' + tE + ':00');
+      if (isNaN(s0) || isNaN(e0) || e0 <= s0) { msg.textContent = 'Das Ende muss nach dem Beginn liegen.'; return; }
+    }
+    var base = s0 ? s0.getTime() : new Date(bf.day + 'T12:00:00').getTime(), step = 0;
+    bf.items.forEach(function (it) {
+      var m = machineById(it.m), mode = modeOf(m);
+      it.sets.forEach(function (s) {
+        var reps = parseNum(s.reps), kg = mode === 'weight' ? parseNum(s.kg) : 0;
+        if (!isFinite(reps) || reps <= 0 || reps > 3600 || !isFinite(kg) || kg < 0 || kg > 500 || (mode === 'weight' && kg <= 0)) { bad = true; return; }
+        var ts = base + step * 120000; step++;
+        if (ts > Date.now()) ts = Date.now();
+        ents.push({ id: uid(), m: it.m, kg: Math.round(kg * 100) / 100, reps: Math.round(reps), ts: new Date(ts).toISOString() });
+      });
+    });
+    if (bad) { msg.textContent = 'Bitte bei jedem Satz gültige Wiederholungen und ein Gewicht über 0 eintragen.'; return; }
+    if (!ents.length) { msg.textContent = 'Es sind keine Sätze eingetragen.'; return; }
+    ents.forEach(function (e) { state.entries.push(e); });
+    if (s0) patchDay(bf.day, { start: s0.toISOString(), end: e0.toISOString(), rating: bf.rating });
+    saveLocal();
+    var day = bf.day;
+    state.bf = null;
+    state.day = day; state.dayAuto = day === T();
+    go('day');
+    toast('Training nachgetragen: ' + ents.length + (ents.length === 1 ? ' Satz' : ' Sätze'));
   }
 
   /* ---------- Körperschema ---------- */
@@ -2157,7 +2273,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       b.addEventListener('click', function () { var v = b.getAttribute('data-range'); state.range = v === 'day' ? 'day' : Number(v); renderStats(); });
     });
     $('back-choose').addEventListener('click', function () { go('home'); });
-    $('back-pick').addEventListener('click', function () { go(state.pick.mode === 'add' ? 'session' : 'choose'); });
+    $('back-pick').addEventListener('click', function () { var md = state.pick.mode; go(md === 'add' ? 'session' : md === 'bf' ? (state.bf && state.bf.items.length ? 'bf' : 'day') : 'choose'); });
     $('back-session').addEventListener('click', function () { go('home'); });
     $('back-ex').addEventListener('click', function () { go('session'); });
     $('back-day').addEventListener('click', function () { go(state.back === 'cal' || state.back === 'session' ? state.back : 'home'); });
@@ -2165,9 +2281,19 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     $('session-add').addEventListener('click', function () { state.pick = { sel: [], cats: [], mode: 'add' }; go('pick'); });
     $('session-day').addEventListener('click', function () { state.day = T(); state.dayAuto = true; go('day', { back: 'session' }); });
     $('session-end').addEventListener('click', endTraining);
+    $('back-bf').addEventListener('click', function () { if (state.bf) { state.day = state.bf.day; state.dayAuto = state.day === T(); } go('day'); });
+    $('bf-add').addEventListener('click', function () { state.pick = { sel: [], cats: [], mode: 'bf' }; go('pick'); });
+    $('bf-save').addEventListener('click', saveBf);
+    $('bf-start').addEventListener('input', function () { if (state.bf) state.bf.start = $('bf-start').value; });
+    $('bf-end').addEventListener('input', function () { if (state.bf) state.bf.end = $('bf-end').value; });
     $('pick-go').addEventListener('click', function () {
       var pk = state.pick;
       if (!pk.sel.length) return;
+      if (pk.mode === 'bf') {
+        pk.sel.forEach(function (mid) { state.bf.items.push(mkBf(mid)); });
+        go('bf');
+        return;
+      }
       var items = pk.sel.map(mkItem);
       if (pk.mode === 'add') {
         var s = sessionOf(T());
