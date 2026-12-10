@@ -446,7 +446,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     </header>
     <div class="hero" id="hero"></div>
     <button type="button" class="card row-link" id="home-day">
-      <span><b>Tageswerte heute</b><span class="small muted" id="home-day-sub">Fahrrad, Gewicht, Trinken, Kalorien</span></span>
+      <span><b>Tageswerte heute</b><span class="small muted" id="home-day-sub">Gewicht, Trinken, Kalorien</span></span>
       <span class="chev" aria-hidden="true">›</span>
     </button>
     <section class="card" id="plan-card" aria-label="Geplantes Training"></section>
@@ -487,14 +487,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   <section class="screen" id="scr-bf" aria-label="Training nachtragen" hidden>
     <div class="bar"><button type="button" class="back" id="back-bf" aria-label="Zurück">‹</button><h2>Training nachtragen</h2><span></span></div>
     <p class="muted" id="bf-sub" style="text-align:center"></p>
-    <section class="card" aria-label="Zeiten und Bewertung">
-      <h2>Zeiten und Bewertung <span class="small muted">(optional)</span></h2>
+    <section class="card" aria-label="Zeiten">
+      <h2>Zeiten <span class="small muted">(optional)</span></h2>
       <div class="grid2">
         <div class="field"><label for="bf-start">Beginn</label><input id="bf-start" type="time"></div>
         <div class="field"><label for="bf-end">Ende</label><input id="bf-end" type="time"></div>
       </div>
-      <p class="small muted" style="margin:10px 0 6px">Bewertung 0 bis 10 (nur zusammen mit Beginn und Ende)</p>
-      <div class="rate" id="bf-rate" role="group" aria-label="Bewertung des Trainings von 0 bis 10"></div>
     </section>
     <div class="screen" id="bf-list"></div>
     <button type="button" class="btn block" id="bf-add">+ Übung hinzufügen</button>
@@ -507,7 +505,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     <div class="bar"><button type="button" class="back" id="back-session" aria-label="Zur Startseite">‹</button><h2 id="session-title">Training</h2><span class="tm js-timer" id="session-timer"></span></div>
     <div class="screen" id="session-list"></div>
     <button type="button" class="btn block" id="session-add">+ Weitere Übung hinzufügen</button>
-    <button type="button" class="btn block" id="session-day">Fahrrad und Tageswerte</button>
+    <button type="button" class="btn block" id="session-day">Tageswerte</button>
     <div class="dock"><button type="button" class="primary stop" id="session-end">Training abschließen</button></div>
   </section>
 
@@ -527,15 +525,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     </div>
     <section class="card" id="train-card" aria-label="Training"></section>
     <section class="card" id="day-body" aria-label="Trainierte Muskeln"></section>
-    <section class="card" aria-label="Fahrrad">
-      <h2>Fahrrad (Cardio)</h2>
-      <div class="grid2">
-        <div class="field"><label for="c-min">Dauer (Minuten)</label><input id="c-min" type="text" inputmode="numeric" autocomplete="off" placeholder="z. B. 20"></div>
-        <div class="field"><label for="c-km">Strecke (km)</label><input id="c-km" type="text" inputmode="decimal" autocomplete="off" placeholder="z. B. 8,5"></div>
-        <div class="field"><label for="c-w">Leistung (Watt, optional)</label><input id="c-w" type="text" inputmode="numeric" autocomplete="off" placeholder="z. B. 120"></div>
-        <div class="field"><label for="c-kcal">Kalorien (kcal, aus Garmin)</label><input id="c-kcal" type="text" inputmode="numeric" autocomplete="off" placeholder="z. B. 150"></div>
-      </div>
-    </section>
     <section class="card" aria-label="Tageswerte">
       <h2>Tageswerte</h2>
       <div class="grid2">
@@ -572,6 +561,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       <div class="legend"><span><i class="dot" style="background:var(--accent)"></i>Training eingetragen</span><span><i class="dot" style="border:1.5px solid var(--accent)"></i>Nur Tageswerte</span></div>
       <p class="small muted" id="cal-sum" style="margin-top:10px"></p>
     </section>
+    <div class="seg" role="group" aria-label="Zeitraum Körperschema">
+      <button type="button" data-crange="day" aria-pressed="false">Tag</button>
+      <button type="button" data-crange="7" aria-pressed="true">7 Tage</button>
+      <button type="button" data-crange="30" aria-pressed="false">30 Tage</button>
+    </div>
+    <section class="card" aria-label="Körperschema" id="cal-body-card"></section>
   </section>
 
   <!-- AUSWERTUNG -->
@@ -595,19 +590,18 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       <div class="legend"><span><i style="background:var(--accent)"></i>Hauptmuskel, zählt voll</span><span><i style="background:var(--accent-soft)"></i>Mitbeteiligt, zählt halb</span></div>
       <p class="small muted" style="margin-top:8px" id="bars-note">Angegeben sind Sätze im gewählten Zeitraum.</p>
     </section>
-    <section class="card" id="stats-body" aria-label="Körperschema"></section>
-    <section class="card" id="body-card" aria-label="Körper und Trinken">
-      <h2>Körpergewicht und Trinken</h2>
-      <div id="body"></div>
-    </section>
-    <section class="card" id="progress-card" aria-label="Fortschritt je Übung">
-      <h2>Höchstwert je Übung</h2>
-      <div id="progress"></div>
-    </section>
-    <section class="card" aria-label="Trainingstage">
-      <h2 id="hist-title">Letzte Trainingstage</h2>
-      <div class="hist" id="history"></div>
-    </section>
+    <details class="card rowd" id="body-card">
+      <summary><span class="rt">Körpergewicht und Trinken</span></summary>
+      <div class="rbody" id="body"></div>
+    </details>
+    <details class="card rowd" id="progress-card">
+      <summary><span class="rt">Höchstwert je Übung</span></summary>
+      <div class="rbody" id="progress"></div>
+    </details>
+    <details class="card rowd" id="hist-card">
+      <summary><span class="rt" id="hist-title">Letzte Trainingstage</span></summary>
+      <div class="rbody hist" id="history"></div>
+    </details>
   </section>
 
   <!-- EINSTELLUNGEN -->
@@ -649,7 +643,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
           <label for="new-name">Name</label>
           <input id="new-name" type="text" maxlength="40" autocomplete="off" placeholder="z. B. Schulterdrücken">
         </div>
-        <div class="field"><label for="new-mode">Art</label><select id="new-mode"><option value="weight">Mit Gewicht</option><option value="bodyweight">Körpergewicht</option><option value="time">Auf Zeit</option></select></div>
+        <div class="field"><label for="new-mode">Art</label><select id="new-mode"><option value="weight">Mit Gewicht</option><option value="bodyweight">Körpergewicht</option><option value="time">Auf Zeit</option><option value="cardio">Cardio (Dauer, Strecke)</option></select></div>
         <label class="opt"><input type="checkbox" id="new-db"><span>Kurzhantel (Gewicht je Hantel)</span></label>
         <div class="field">
           <span class="lbl">Foto</span>
@@ -700,16 +694,18 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         <details class="qa"><summary>Wie finde ich eine Übung und wie füge ich sie hinzu?</summary><p>Öffne in den Einstellungen „Alle Übungen und Geräte“. Wähle oben die Muskelgruppe, dann siehst du nur die passenden Übungen. Tippe eine Übung an, dann erscheinen Foto, Beschreibung und die Knöpfe „Zu Gym“, „Zu Zuhause“ und „Zu Tag“. Den Tag wählst du oben in der Liste.</p></details>
         <details class="qa"><summary>Wie stelle ich ein Training für einen bestimmten Tag zusammen?</summary><p>Wähle in „Alle Übungen und Geräte“ oben den Tag und tippe bei den Übungen auf „Zu Tag“. An diesem Tag steht beim Start „Training für heute“ ganz oben. Alle Tage mit Übungen siehst du auch unter „Training planen“.</p></details>
         <details class="qa"><summary>Wie plane ich ein Training mit Erinnerung?</summary><p>Auf der Startseite tippst du „Training planen“, oder du tippst im Kalender auf einen Tag in der Zukunft. Wähle Uhrzeit und Art. Mit „In Kalender“ legst du einen Termin mit Erinnerung 30 Minuten vorher in den iPhone-Kalender.</p></details>
-        <details class="qa"><summary>Wie beende ich das Training und was ist die Bewertung?</summary><p>Tippe „Training beenden“. Danach kannst du das Training von 0 (ganz schlecht) bis 10 (sehr gut) bewerten. Start, Ende und Dauer speichert die App für den Tag.</p></details>
-        <details class="qa"><summary>Ich habe ein Training vergessen. Kann ich es nachtragen?</summary><p>Ja. Im Kalender wählst du den Tag und tippst „Training nachtragen“. Dort suchst du die Übungen nach Muskelgruppe aus, trägst Sätze ein und kannst Beginn, Ende und Bewertung dazuschreiben.</p></details>
-        <details class="qa"><summary>Was sind die Tageswerte?</summary><p>Auf der Startseite tippst du „Tageswerte heute“. Dort trägst du Fahrrad (Dauer, Kilometer, Watt, Kalorien), Körpergewicht, getrunkene Milliliter und Kalorien des Krafttrainings ein. Sie werden pro Tag gespeichert.</p></details>
+        <details class="qa"><summary>Wie beende ich das Training?</summary><p>Tippe „Training beenden“. Start, Ende und Dauer speichert die App für den Tag.</p></details>
+        <details class="qa"><summary>Ich habe ein Training vergessen. Kann ich es nachtragen?</summary><p>Ja. Im Kalender wählst du den Tag und tippst „Training nachtragen“. Dort suchst du die Übungen nach Muskelgruppe aus, trägst Sätze ein und kannst Beginn und Ende dazuschreiben. Cardio-Geräte trägst du am Trainingstag selbst ein.</p></details>
+        <details class="qa"><summary>Was sind die Tageswerte?</summary><p>Auf der Startseite tippst du „Tageswerte heute“. Dort trägst du Körpergewicht, getrunkene Milliliter und die Kalorien des Krafttrainings ein. Sie werden pro Tag gespeichert.</p></details>
+        <details class="qa"><summary>Wie trage ich Cardio ein (Fahrrad, Laufband, Crosstrainer, Rudern)?</summary><p>Cardio-Geräte sind normale Übungen in der Gruppe „Cardio“. Wähle sie beim Training starten oder füge sie zu Gym, Zuhause oder einem Tag hinzu. Tippe das Gerät an und trage Dauer, Strecke und, wenn du magst, Watt und Kalorien ein. Die Kalorien zählen zu den Tageskalorien. Weitere Cardio-Geräte legst du unter „Neue Übung oder neues Gerät“ mit der Art „Cardio“ an.</p></details>
         <details class="qa"><summary>Was zeigt die Auswertung?</summary><p>Die Ansicht für 7 Tage, 30 Tage und den einzelnen Tag. Die Figur ist nach Muskelgruppen eingefärbt: Je mehr Sätze, desto kräftiger die Farbe. Die Figur siehst du auch beim letzten Training und im Kalender am Tag.</p></details>
         <details class="qa"><summary>Wie lege ich eine neue Übung oder ein neues Gerät an?</summary><p>In den Einstellungen öffnest du „Neue Übung oder neues Gerät“. Gib Name, Muskelgruppen und Art ein (mit Gewicht, Körpergewicht oder auf Zeit) und mach optional ein Foto. Danach steht die Übung überall zur Auswahl.</p></details>
         <details class="qa"><summary>Wie sichere ich meine Daten oder ziehe auf ein neues Handy um?</summary><p>Öffne „Daten sichern und übertragen“. Tippe „Sicherung als Datei speichern“ und lege die Datei in „Dateien“ oder iCloud Drive ab. Auf dem neuen Gerät öffnest du dieselbe App, tippst „Sicherung aus Datei laden“, wählst die Datei und bestätigst mit „Aus Text wiederherstellen“. Alle bisherigen Daten auf dem Gerät werden dabei ersetzt.</p></details>
-        <details class="qa"><summary>Wie bekomme ich die App aufs Home-Bildschirm?</summary><p>Öffne die Seite in Safari, tippe auf Teilen und dann „Zum Home-Bildschirm“. Danach startet sie wie eine normale App. Sie ist für das Hochformat gedacht, im Querformat erscheint ein Hinweis.</p></details>
+        <details class="qa"><summary>Wie bekomme ich die App aufs Home-Bildschirm?</summary><p>Auf dem iPhone öffnest du die Seite in Safari, tippst auf Teilen und dann „Zum Home-Bildschirm“. Auf Android öffnest du sie in Chrome, tippst auf die drei Punkte und wählst „Zum Startbildschirm hinzufügen“ oder „App installieren“. Danach startet sie wie eine normale App. Sie ist für das Hochformat gedacht, im Querformat erscheint ein Hinweis.</p></details>
+        <details class="qa"><summary>Funktioniert die App auch auf Android?</summary><p>Ja, sie ist eine normale Web-App und läuft in Chrome. Die Sicherung als Datei landet im Teilen-Menü oder im Ordner „Downloads“. Die Erinnerung in der Kalenderdatei hängt von deiner Kalender-App ab, und Ton und „Bildschirm an“ hängen vom Browser ab. Deine Daten liegen pro Gerät, auf dem Handy deiner Familie startet die App also leer.</p></details>
       </div>
     </details>
-    <p class="verline">Kasi · Version 6</p>
+    <p class="verline">Kasi · Version 8</p>
   </section>
 </div>
 
@@ -792,15 +788,17 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   ];
   var GL = {};
   GROUPS.forEach(function (g) { GL[g[0]] = g[1]; });
+  GL.cardio = 'Cardio';
   var CATS = [
     ['brust', 'Brust', ['brust']],
     ['ruecken', 'Rücken', ['ruecken_oben', 'lat', 'ruecken_unten']],
     ['schulter', 'Schultern', ['schulter']],
     ['arme', 'Arme', ['bizeps', 'trizeps']],
     ['beine', 'Beine', ['quadrizeps', 'beinbeuger', 'gesaess', 'waden']],
-    ['bauch', 'Bauch', ['bauch']]
+    ['bauch', 'Bauch', ['bauch']],
+    ['cardio', 'Cardio', ['cardio']]
   ];
-  var MODES = { weight: 'Mit Gewicht', bodyweight: 'Körpergewicht', time: 'Auf Zeit' };
+  var MODES = { weight: 'Mit Gewicht', bodyweight: 'Körpergewicht', time: 'Auf Zeit', cardio: 'Cardio' };
   var TYPE_LABEL = { gym: 'Gym-Training', home: 'Zuhause-Training', free: 'Eigenes Training' };
   function B(id, name, variant, loc, mode, db, primary, secondary, setup, how) {
     return { id: id, name: name, variant: variant, loc: loc, mode: mode, db: db, photo: PHOTOS[id], primary: primary, secondary: secondary, setup: setup, how: how };
@@ -964,7 +962,19 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       'Gestreckt die Arme seitlich anheben, bis etwas über Schulterhöhe. Schultern dabei nicht nach oben ziehen.'),
     B('unterarm_kniend', 'Unterarmstütz kniend', 'Arm und Bein heben', 'home', 'bodyweight', false, ['bauch'], ['gesaess', 'ruecken_unten', 'schulter'],
       'Unterarmstütz kurz. Knie sind vom Boden abgehoben. Bauch und Gesäß anspannen.',
-      'Abwechselnd diagonal ein Bein und einen Arm vom Boden anheben, den Körper dabei stabil halten.')
+      'Abwechselnd diagonal ein Bein und einen Arm vom Boden anheben, den Körper dabei stabil halten.'),
+    B('cardio_bike', 'Fahrrad', '', 'gym', 'cardio', false, ['cardio'], [],
+      'Sattel auf Hüfthöhe stellen, Füße fest auf den Pedalen.',
+      'Gleichmäßig treten. Trage danach Dauer, Strecke und, wenn dein Gerät sie anzeigt, Watt und Kalorien ein.'),
+    B('cardio_laufband', 'Laufband', '', 'gym', 'cardio', false, ['cardio'], [],
+      'Sicherheitsclip befestigen und mit langsamer Geschwindigkeit starten.',
+      'Gehen oder laufen. Trage danach Dauer, Strecke und Kalorien ein.'),
+    B('cardio_crosstrainer', 'Crosstrainer', '', 'gym', 'cardio', false, ['cardio'], [],
+      'Aufrecht stehen, Hände an den Griffen, Füße auf den Pedalen.',
+      'Gleichmäßig vor und zurück bewegen. Trage danach Dauer, Kalorien und, wenn vorhanden, Strecke und Watt ein.'),
+    B('cardio_rudern', 'Rudern', 'Rudergerät', 'gym', 'cardio', false, ['cardio'], [],
+      'Füße in den Schlaufen festschnallen, Rücken gerade, Griff mit gestreckten Armen fassen.',
+      'Zuerst die Beine strecken, dann den Oberkörper leicht zurücklehnen und den Griff zur Brust ziehen. Trage danach Dauer, Strecke und Kalorien ein.')
   ];
 
   /* ---------- Zustand und Speicher ---------- */
@@ -974,7 +984,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     custom: [], entries: [], days: {}, plan: [], planHome: [], planned: [], planSel: null, dayPlans: {}, listCats: [], listDate: null,
     settings: { restSec: 90, sound: true, awake: true, v: SETTINGS_V }, rest: null,
     day: dayKey(now0), dayAuto: true, screen: 'home', tab: 'home', back: 'home',
-    range: 7, calY: now0.getFullYear(), calM: now0.getMonth(),
+    range: 7, cbRange: 7, calY: now0.getFullYear(), calM: now0.getMonth(),
     ex: null, draft: {}, nsets: {}, pick: { sel: [], cats: [], mode: 'new' }, planCats: { gym: [], home: [] }, bf: null
   };
   var newPhoto = '';
@@ -1025,12 +1035,28 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   function fmtClock(ms) { var s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 3600) + ':' + String(Math.floor(s % 3600 / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
   function fmtMS(ms) { var s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
   function validPhoto(p) { return typeof p === 'string' && /^data:image\/(jpeg|png|webp);base64,/.test(p); }
-  function machines() { return BASE.concat(state.custom); }
+  var mCache = null, mKeyArr = null, mKeyLen = -1;
+  function machines() {
+    if (mCache && mKeyArr === state.custom && mKeyLen === state.custom.length) return mCache;
+    mKeyArr = state.custom; mKeyLen = state.custom.length;
+    mCache = BASE.concat(state.custom).sort(function (a, b) { return mLabel(a).localeCompare(mLabel(b), 'de', { sensitivity: 'base' }); });
+    return mCache;
+  }
+  function isCardioM(m) { return !!m && m.mode === 'cardio'; }
+  function isCardio(e) { return isCardioM(machineById(e.m)); }
   function machineById(id) { return machines().filter(function (m) { return m.id === id; })[0]; }
   function mLabel(m) { return m.name + (m.variant ? ', ' + m.variant : ''); }
   function modeOf(m) { return (m && m.mode) || 'weight'; }
   function setText(e) {
     var mode = modeOf(machineById(e.m));
+    if (mode === 'cardio') {
+      var cp = [];
+      if (e.reps > 0) cp.push(e.reps + ' Min.');
+      if (e.kg > 0) cp.push(fmt(e.kg) + ' km');
+      if (e.w > 0) cp.push(e.w + ' W');
+      if (e.kc > 0) cp.push(fmt(e.kc) + ' kcal');
+      return cp.join(' · ') || 'Eintrag';
+    }
     if (mode === 'time') return e.reps + ' s';
     if (mode === 'bodyweight') return e.reps + ' Wdh.';
     return fmt(e.kg) + ' kg × ' + e.reps;
@@ -1040,18 +1066,24 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
   function normEntry(id, d) {
     if (!d) return null;
-    var kg = Number(d.kg), reps = Math.round(Number(d.reps));
-    if (!isFinite(kg) || kg < 0 || !isFinite(reps) || reps <= 0) return null;
+    var kg = Number(d.kg), reps = Math.round(Number(d.reps)), mm = machineById(d.m), isC = isCardioM(mm);
+    if (!isFinite(kg) || kg < 0 || !isFinite(reps) || reps < (isC ? 0 : 1)) return null;
     if (isNaN(new Date(d.ts).getTime()) || typeof d.m !== 'string') return null;
-    return { id: String(id || uid()), m: d.m, kg: kg, reps: reps, ts: String(d.ts) };
+    var o = { id: String(id || uid()), m: d.m, kg: kg, reps: reps, ts: String(d.ts) };
+    if (isC) {
+      var w = Number(d.w), kc = Number(d.kc);
+      if (w > 0 && w <= 1500) o.w = Math.round(w);
+      if (kc > 0 && kc <= 5000) o.kc = Math.round(kc);
+    }
+    return o;
   }
   function normMachine(d) {
     if (!d || !d.name) return null;
     var ok = function (a) { return (Array.isArray(a) ? a : []).filter(function (g) { return GL[g]; }); };
     return {
       id: String(d.id), name: str(String(d.name), 40), variant: '', photo: validPhoto(d.photo) ? d.photo : '',
-      primary: ok(d.primary), secondary: ok(d.secondary), createdAt: Number(d.createdAt) || 0, custom: true,
-      loc: d.loc === 'home' ? 'home' : 'gym', mode: MODES[d.mode] ? d.mode : 'weight', db: !!d.db,
+      primary: d.mode === 'cardio' ? ['cardio'] : ok(d.primary), secondary: d.mode === 'cardio' ? [] : ok(d.secondary), createdAt: Number(d.createdAt) || 0, custom: true,
+      loc: d.loc === 'home' ? 'home' : 'gym', mode: MODES[d.mode] ? d.mode : 'weight', db: !!d.db && d.mode === 'weight',
       setup: str(d.setup, 400), how: str(d.how, 400)
     };
   }
@@ -1089,6 +1121,20 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         if (/^\d{4}-\d{2}-\d{2}$/.test(k) && d.days[k] && typeof d.days[k] === 'object') state.days[k] = cleanDay(d.days[k]);
       });
     }
+    var migrated = false;
+    Object.keys(state.days).forEach(function (k) {
+      var c = state.days[k].cardio;
+      if (c === undefined) return;
+      delete state.days[k].cardio; migrated = true;
+      if (c && typeof c === 'object') {
+        var mn = Math.round(Number(c.min)) || 0, km = Number(c.km) || 0, wt = Number(c.watt) || 0, kc = Number(c.kcal) || 0;
+        if (mn > 0 || km > 0 || wt > 0 || kc > 0) {
+          var me = normEntry('mig-' + k, { m: 'cardio_bike', kg: km > 0 && km <= 500 ? km : 0, reps: mn > 0 && mn <= 600 ? mn : 0, w: wt, kc: kc, ts: new Date(k + 'T12:00:00').toISOString() });
+          if (me && !state.entries.some(function (x) { return x.id === me.id; })) state.entries.push(me);
+        }
+      }
+      if (!Object.keys(state.days[k]).length) delete state.days[k];
+    });
     state.plan = (d.plan || []).map(normPlan).filter(Boolean);
     state.planHome = (d.planHome || []).map(normPlan).filter(Boolean);
     if (d.settings && typeof d.settings === 'object') {
@@ -1097,6 +1143,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       if (!d.settings.v && rs === 120) rs = 90;
       state.settings = { restSec: rs, sound: d.settings.sound !== false, awake: d.settings.awake !== false, v: SETTINGS_V };
     }
+    if (migrated) saveLocal();
   }
   function loadLocal() {
     try {
@@ -1128,11 +1175,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     if (Object.keys(d).length) state.days[k] = d; else delete state.days[k];
     saveLocal();
   }
-  function patchCardio(k, patch) {
-    var c = Object.assign({}, dayRec(k).cardio || {}, patch);
-    Object.keys(c).forEach(function (x) { if (c[x] == null) delete c[x]; });
-    patchDay(k, { cardio: Object.keys(c).length ? c : null });
-  }
   function entriesOn(k) {
     return state.entries.filter(function (e) { return dayKey(e.ts) === k; }).sort(function (a, b) { return new Date(a.ts) - new Date(b.ts); });
   }
@@ -1162,9 +1204,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     return list.filter(function (e) { return new Date(e.ts).getTime() >= s0 - 1000; });
   }
   function planFor(mid) { return state.plan.concat(state.planHome).filter(function (p) { return p.m === mid; })[0]; }
+  function cardioKcal(k) {
+    var a = null;
+    entriesOn(k).forEach(function (e) { if (e.kc > 0) a = (a || 0) + e.kc; });
+    return a;
+  }
   function kcalTotal(k) {
-    var d = dayRec(k), c = d.cardio || {};
-    var a = num(c.kcal), b = num(d.kcalStrength);
+    var a = cardioKcal(k), b = num(dayRec(k).kcalStrength);
     return a == null && b == null ? null : (a || 0) + (b || 0);
   }
 
@@ -1188,7 +1234,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   }
 
   /* ---------- Rückmeldung nach dem Training ---------- */
-  function dayVolume(k) { return entriesOn(k).reduce(function (a, e) { return a + e.kg * e.reps; }, 0); }
+  function dayVolume(k) { return entriesOn(k).reduce(function (a, e) { return isCardio(e) ? a : a + e.kg * e.reps; }, 0); }
   function prevTrainingDay(k) {
     var seen = {};
     state.entries.forEach(function (e) { var x = dayKey(e.ts); if (x < k) seen[x] = 1; });
@@ -1244,7 +1290,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         else lines.push('Etwa so viel Gewicht bewegt wie beim letzten Training (' + dayLabel(pk) + ').');
       }
     }
-    var list = entriesOn(k);
+    var list = entriesOn(k).filter(function (e) { return !isCardio(e); });
     if (list.length) {
       var seen = {};
       list.forEach(function (e) { seen[e.m] = 1; });
@@ -1254,16 +1300,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     return lines;
   }
   function feedbackBlock(k) {
-    var r = dayRec(k).rating, title, body;
-    if (typeof r === 'number') {
-      var tier = r >= 9 ? 'top' : r >= 7 ? 'good' : r >= 5 ? 'mid' : r >= 3 ? 'low' : 'bad';
-      var p = pick(FB[tier], k, r);
-      title = p[0]; body = p[1];
-    } else {
-      title = 'Trainingsbilanz';
-      body = 'Tippe oben eine Zahl von 0 bis 10, dann bekommst du eine Rückmeldung zu deinem Training.';
-    }
-    return h('div', { class: 'fb', role: 'status' }, h('b', { text: title }), h('p', { text: body }),
+    return h('div', { class: 'fb', role: 'status' }, h('b', { text: 'Trainingsbilanz' }),
       feedbackLines(k).map(function (x) { return h('p', { class: 'small muted', text: x }); }));
   }
 
@@ -1396,6 +1433,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       if (b.getAttribute('data-tab') === state.tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
     $('toast').hidden = true;
+    if (name === 'stats') document.querySelectorAll('#scr-stats details.rowd').forEach(function (x) { x.open = false; });
     renderScreen();
     window.scrollTo(0, 0);
   }
@@ -1441,7 +1479,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   }
   function startTraining(type, items) {
     var k = T();
-    patchDay(k, { start: new Date().toISOString(), end: null, rating: null, session: { type: type, items: items } });
+    patchDay(k, { start: new Date().toISOString(), end: null, session: { type: type, items: items } });
     state.nsets = {}; state.draft = {};
     unlockAudio();
     syncWake();
@@ -1484,7 +1522,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         week];
     } else if (d.start && d.end) {
       var bits = [fmtDur(new Date(d.end) - new Date(d.start))];
-      if (typeof d.rating === 'number') bits.push('Bewertung ' + d.rating + ' / 10');
       kids = [
         h('div', null, h('p', { class: 'eyebrow', text: 'Heute' }), h('h2', { text: 'Training erledigt' }), h('p', { text: bits.join(' · ') })),
         h('div', { class: 'cta-row' },
@@ -1501,13 +1538,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     hero.replaceChildren.apply(hero, kids);
 
     var sub = [];
-    var c = d.cardio || {};
-    if (num(c.min) != null) sub.push('Rad ' + fmt(c.min) + ' Min.');
+    var cmin = entriesOn(k).filter(isCardio).reduce(function (a, e) { return a + e.reps; }, 0);
+    if (cmin > 0) sub.push('Cardio ' + fmt(cmin) + ' Min.');
     if (num(d.bodyWeight) != null) sub.push(fmt(d.bodyWeight) + ' kg');
     if (num(d.drinkMl) != null) sub.push(fmt(d.drinkMl) + ' ml');
     var kt = kcalTotal(k);
     if (kt != null) sub.push(fmt(kt) + ' kcal');
-    $('home-day-sub').textContent = sub.length ? sub.join(' · ') : 'Fahrrad, Gewicht, Trinken, Kalorien';
+    $('home-day-sub').textContent = sub.length ? sub.join(' · ') : 'Gewicht, Trinken, Kalorien';
 
     renderPlanCard();
     var days = {};
@@ -1518,16 +1555,16 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     if (prev) {
       var pd = dayRec(prev), parts = [dayLong(prev)];
       if (pd.start && pd.end) parts.push(fmtDur(new Date(pd.end) - new Date(pd.start)));
-      var n = entriesOn(prev).length;
+      var pe = entriesOn(prev), n = pe.filter(function (e) { return !isCardio(e); }).length;
       if (n) parts.push(n + (n === 1 ? ' Satz' : ' Sätze'));
-      if (typeof pd.rating === 'number') parts.push('Bewertung ' + pd.rating + ' / 10');
+      if (pe.length > n) parts.push('Cardio');
       $('last-text').textContent = parts.join(' · ');
       var psc = muscleScores(entriesOn(prev)), lf = $('last-figs');
       lf.hidden = !Object.keys(psc).length;
       lf.replaceChildren(figure('front', psc), figure('back', psc));
     }
     var ym = k.slice(0, 7), mDays = {}, mSets = 0;
-    state.entries.forEach(function (e) { var dk = dayKey(e.ts); if (dk.slice(0, 7) === ym) { mDays[dk] = 1; mSets++; } });
+    state.entries.forEach(function (e) { var dk = dayKey(e.ts); if (dk.slice(0, 7) === ym) { mDays[dk] = 1; if (!isCardio(e)) mSets++; } });
     Object.keys(state.days).forEach(function (x) { if (x.slice(0, 7) === ym && state.days[x].start) mDays[x] = 1; });
     var wDays = 0;
     for (var wi = 0; wi < 7; wi++) if (hasTrained(addDays(mon, wi))) wDays++;
@@ -1677,7 +1714,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     CATS.forEach(function (c) { if (pk.cats.indexOf(c[0]) >= 0) want = want.concat(c[2]); });
     var list = machines().filter(function (m) {
       if (pk.mode === 'add' && inSession.indexOf(m.id) >= 0) return false;
-      if (pk.mode === 'bf' && state.bf && state.bf.items.some(function (x) { return x.m === m.id; })) return false;
+      if (pk.mode === 'bf' && (isCardioM(m) || (state.bf && state.bf.items.some(function (x) { return x.m === m.id; })))) return false;
       return !want.length || m.primary.some(function (g) { return want.indexOf(g) >= 0; });
     });
     var box = $('pick-list');
@@ -1717,6 +1754,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       var plan = mode === 'time' ? it.reps + ' s' : mode === 'bodyweight' ? it.reps + ' Wdh.' : it.reps + ' Wdh. · ' + fmt(it.kg) + ' kg';
       var line = done.length ? done.length + ' / ' + n + ' Sätze · zuletzt ' + setText(done[done.length - 1]) : n + (n === 1 ? ' Satz' : ' Sätze') + ' · ' + plan;
       var full = done.length >= n;
+      if (mode === 'cardio') { line = done.length ? done.map(setText).join(' | ') : 'Cardio · Dauer, Strecke, Kalorien eintragen'; full = done.length >= 1; }
       return h('button', { type: 'button', class: 'card xrow', onclick: function () { state.ex = it.m; go('ex'); } },
         photoEl(m, 'thumb'), h('span', null, h('b', { text: mLabel(m) }), h('p', { text: line })),
         h('span', { class: 'badge' + (full ? ' done' : ''), 'aria-label': full ? 'Fertig' : 'Offen', text: full ? '✓' : '' }));
@@ -1734,10 +1772,70 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   }
   var swRun = null;
   function swStop() { if (swRun && swRun.iv) clearInterval(swRun.iv); swRun = null; }
+  function renderExCardio(m) {
+    var k = T(), logged = sinceStart(k).filter(function (e) { return e.m === m.id; }), item = sessionItem(m.id);
+    var prevs = entriesOfMachine(m.id).filter(function (e) { return dayKey(e.ts) < k; }), last = prevs[prevs.length - 1];
+    $('ex-title').textContent = m.name;
+    setTimer($('ex-timer'), dayRec(k));
+    var mkF = function (id, label, ph, im) { return h('div', { class: 'field' }, h('label', { for: id, text: label }), h('input', { id: id, type: 'text', inputmode: im, autocomplete: 'off', placeholder: ph })); };
+    var fMin = mkF('cx-min', 'Dauer (Minuten)', last && last.reps ? 'zuletzt ' + last.reps : 'z. B. 20', 'numeric'),
+        fKm = mkF('cx-km', 'Strecke (km, optional)', last && last.kg ? 'zuletzt ' + fmt(last.kg) : 'z. B. 8,5', 'decimal'),
+        fW = mkF('cx-w', 'Leistung (Watt, optional)', last && last.w ? 'zuletzt ' + last.w : 'z. B. 120', 'numeric'),
+        fKc = mkF('cx-kc', 'Kalorien (kcal, optional)', last && last.kc ? 'zuletzt ' + last.kc : 'z. B. 150', 'numeric');
+    var msg = h('p', { class: 'msg', role: 'alert' });
+    var val = function (f) { return f.querySelector('input'); };
+    var read = function (inp, lo, hi, int) {
+      var raw = inp.value.trim();
+      if (!raw) { inp.setAttribute('aria-invalid', 'false'); return 0; }
+      var v = parseNum(raw);
+      if (!isFinite(v) || v < lo || v > hi) { inp.setAttribute('aria-invalid', 'true'); return undefined; }
+      inp.setAttribute('aria-invalid', 'false');
+      return int ? Math.round(v) : Math.round(v * 100) / 100;
+    };
+    var save = h('button', { type: 'button', class: 'btn pri block', text: 'Einheit eintragen', onclick: function () {
+      var mn = read(val(fMin), 1, 600, true), km = read(val(fKm), 0.1, 500, false), w = read(val(fW), 1, 1500, true), kc = read(val(fKc), 1, 5000, true);
+      if (!mn && mn !== undefined) { val(fMin).setAttribute('aria-invalid', 'true'); mn = undefined; }
+      if (mn === undefined || km === undefined || w === undefined || kc === undefined) { msg.textContent = 'Bitte die Dauer (1 bis 600 Minuten) eintragen. Die anderen Felder sind optional, aber Zahlen im erlaubten Bereich.'; return; }
+      msg.textContent = '';
+      var e = normEntry(uid(), { m: m.id, kg: km, reps: mn, w: w, kc: kc, ts: new Date().toISOString() });
+      if (e) { state.entries.push(e); saveLocal(); }
+      renderEx();
+      toast('Eingetragen: ' + setText(e));
+    } });
+    var rows = logged.map(function (e, i) {
+      return h('li', null, h('span', { class: 'n', text: String(i + 1) }), h('span', { class: 't', text: setText(e) }), h('span', { class: 'time', text: timeLabel(e.ts) }),
+        h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Einheit ' + (i + 1) + ' entfernen', text: '×', onclick: function () {
+          var copy = Object.assign({}, e);
+          removeEntries([e.id]); renderEx();
+          toast('Einheit entfernt', 'Rückgängig', function () { state.entries.push(copy); saveLocal(); renderEx(); });
+        } }));
+    });
+    var kids = [
+      h('div', { class: 'exhead' }, photoEl(m, 'photo'), h('div', null, h('h3', { text: mLabel(m) }), chipsFor(m))),
+      last ? h('p', { class: 'last' }, h('b', { text: 'Letztes Mal (' + dayLabel(dayKey(last.ts)) + '): ' }), setText(last)) : h('p', { class: 'last muted', text: 'An diesem Gerät ist noch nichts gespeichert.' }),
+      m.setup || m.how ? h('details', { class: 'how' }, h('summary', { text: 'Anweisungen' }),
+        m.setup ? h('p', null, h('b', { text: 'Ausgangslage: ' }), m.setup) : null,
+        m.how ? h('p', null, h('b', { text: 'Durchführung: ' }), m.how) : null) : null,
+      h('div', { class: 'grid2' }, fMin, fKm, fW, fKc), msg, save,
+      rows.length ? h('div', { class: 'lgrp', style: 'margin-top:14px' }, h('b', { text: 'Heute eingetragen' }), h('ol', { class: 'sets' }, rows)) : null,
+      !logged.length && item ? h('button', {
+        type: 'button', class: 'linkbtn', style: 'align-self:center;margin-top:6px', text: 'Aus diesem Training entfernen',
+        onclick: function () {
+          var s = sessionOf(T());
+          saveSession({ type: s.type, items: s.items.filter(function (x) { return x.m !== m.id; }) });
+          go('session');
+        }
+      }) : null
+    ];
+    var card = $('ex-card');
+    card.style.display = 'flex'; card.style.flexDirection = 'column';
+    card.replaceChildren.apply(card, kids.filter(Boolean));
+  }
   function renderEx() {
     swStop();
     var m = machineById(state.ex);
     if (!m) { go('session'); return; }
+    if (isCardioM(m)) { renderExCardio(m); return; }
     var k = T(), logged = sinceStart(k).filter(function (e) { return e.m === m.id; }), item = sessionItem(m.id), mode = modeOf(m);
     if (state.nsets[m.id] == null) state.nsets[m.id] = Math.max(1, (item && item.sets) || 3, logged.length);
     var n = Math.max(state.nsets[m.id], logged.length);
@@ -1878,15 +1976,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       }
     } else if (d.start && d.end) {
       var ms = new Date(d.end) - new Date(d.start);
-      var rate = h('div', { class: 'rate', role: 'group', 'aria-label': 'Bewertung des Trainings von 0 bis 10' });
-      for (var i = 0; i <= 10; i++) {
-        (function (n) {
-          rate.append(h('button', { type: 'button', 'aria-pressed': d.rating === n ? 'true' : 'false', text: String(n), onclick: function () { patchDay(k, { rating: dayRec(k).rating === n ? null : n }); renderTrain(); } }));
-        })(i);
-      }
       parts.push(h('div', { class: 'stack' },
         h('div', null, h('div', { class: 'tline' }, h('span', { class: 'timer', text: fmtDur(ms) })), h('p', { class: 'muted num', text: timeLabel(d.start) + ' bis ' + timeLabel(d.end) + ' Uhr' })),
-        h('div', null, h('p', { style: 'font-weight:600;margin-bottom:8px', text: 'Wie war das Training?' }), rate, h('p', { class: 'small muted', style: 'margin-top:6px', text: '0 = ganz schlecht, 10 = sehr gut' })),
         feedbackBlock(k),
         isToday ? h('button', { type: 'button', class: 'btn', text: 'Weitermachen (Ende zurücknehmen)', onclick: resumeTraining }) : null));
     } else {
@@ -1919,7 +2010,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       })));
     if (!(d.start && !d.end && isToday)) {
       parts.push(h('button', { type: 'button', class: 'btn block', style: 'margin-top:10px', text: 'Training nachtragen', onclick: function () {
-        state.bf = { day: k, items: [], start: '', end: '', rating: null };
+        state.bf = { day: k, items: [], start: '', end: '' };
         state.pick = { sel: [], cats: [], mode: 'bf' };
         go('pick');
       } }));
@@ -1928,10 +2019,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   }
 
   var FIELDS = [
-    { id: 'c-min', get: function (d) { return (d.cardio || {}).min; }, set: function (k, v) { patchCardio(k, { min: v }); }, min: 1, max: 600, int: true },
-    { id: 'c-km', get: function (d) { return (d.cardio || {}).km; }, set: function (k, v) { patchCardio(k, { km: v }); }, min: 0.1, max: 500 },
-    { id: 'c-w', get: function (d) { return (d.cardio || {}).watt; }, set: function (k, v) { patchCardio(k, { watt: v }); }, min: 1, max: 1500, int: true },
-    { id: 'c-kcal', get: function (d) { return (d.cardio || {}).kcal; }, set: function (k, v) { patchCardio(k, { kcal: v }); }, min: 1, max: 5000, int: true },
     { id: 'd-weight', get: function (d) { return d.bodyWeight; }, set: function (k, v) { patchDay(k, { bodyWeight: v }); }, min: 20, max: 400 },
     { id: 'd-kcal', get: function (d) { return d.kcalStrength; }, set: function (k, v) { patchDay(k, { kcalStrength: v }); }, min: 1, max: 5000, int: true },
     { id: 'd-drink', get: function (d) { return d.drinkMl; }, set: function (k, v) { patchDay(k, { drinkMl: v }); }, min: 1, max: 10000, int: true }
@@ -1957,10 +2044,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     updateTotals();
   }
   function updateTotals() {
-    var k = state.day, t = kcalTotal(k), d = dayRec(k), c = d.cardio || {};
+    var k = state.day, t = kcalTotal(k), d = dayRec(k), ck = cardioKcal(k);
     $('kcal-total').textContent = t == null ? '–' : fmt(t) + ' kcal';
     var parts = [];
-    if (num(c.kcal) != null) parts.push('Fahrrad ' + fmt(c.kcal));
+    if (ck != null) parts.push('Cardio ' + fmt(ck));
     if (num(d.kcalStrength) != null) parts.push('Kraft ' + fmt(d.kcalStrength));
     $('kcal-parts').textContent = parts.join(' + ');
   }
@@ -2003,7 +2090,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
             h('button', {
               type: 'button', class: 'iconbtn', 'aria-label': 'Satz ' + (i + 1) + ' bei ' + (m ? m.name : 'Übung') + ' entfernen', text: '×',
               onclick: function () {
-                var copy = { id: e.id, m: e.m, kg: e.kg, reps: e.reps, ts: e.ts };
+                var copy = Object.assign({}, e);
                 removeEntries([e.id]);
                 renderDay();
                 toast('Satz entfernt', 'Rückgängig', function () { state.entries.push(copy); saveLocal(); renderDay(); });
@@ -2041,7 +2128,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     var t = e.target;
     if (!t || !t.closest) return;
     if (!$('lightbox').hidden) { e.preventDefault(); e.stopPropagation(); closeZoom(); return; }
-    if (t.tagName === 'IMG' && t.closest('.xrow, .exhead, .minfo, .mrow')) {
+    if (t.tagName === 'IMG' && t.closest('.xrow, .exhead, .minfo, .mrow, .pickrow')) {
       e.preventDefault(); e.stopPropagation();
       openZoom(t.getAttribute('src'), t.getAttribute('alt'));
     }
@@ -2063,13 +2150,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     $('bf-sub').textContent = dayLong(bf.day);
     if (document.activeElement !== $('bf-start')) $('bf-start').value = bf.start;
     if (document.activeElement !== $('bf-end')) $('bf-end').value = bf.end;
-    var rate = $('bf-rate'), btns = [];
-    for (var i = 0; i <= 10; i++) {
-      (function (n) {
-        btns.push(h('button', { type: 'button', 'aria-pressed': bf.rating === n ? 'true' : 'false', text: String(n), onclick: function () { bf.rating = bf.rating === n ? null : n; renderBf(); } }));
-      })(i);
-    }
-    rate.replaceChildren.apply(rate, btns);
     var box = $('bf-list');
     if (!bf.items.length) { box.replaceChildren(h('p', { class: 'empty', text: 'Noch keine Übung. Tippe auf „Übung hinzufügen“.' })); return; }
     box.replaceChildren.apply(box, bf.items.map(function (it, ix) {
@@ -2109,8 +2189,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     msg.textContent = '';
     var tS = $('bf-start').value, tE = $('bf-end').value, s0 = null, e0 = null;
     if (!bf.items.length) { msg.textContent = 'Bitte mindestens eine Übung hinzufügen.'; return; }
-    if (tS || tE || bf.rating != null) {
-      if (!tS || !tE) { msg.textContent = 'Für Zeiten und Bewertung bitte Beginn und Ende eintragen.'; return; }
+    if (tS || tE) {
+      if (!tS || !tE) { msg.textContent = 'Für die Zeiten bitte Beginn und Ende eintragen.'; return; }
       s0 = new Date(bf.day + 'T' + tS + ':00'); e0 = new Date(bf.day + 'T' + tE + ':00');
       if (isNaN(s0) || isNaN(e0) || e0 <= s0) { msg.textContent = 'Das Ende muss nach dem Beginn liegen.'; return; }
     }
@@ -2128,7 +2208,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     if (bad) { msg.textContent = 'Bitte bei jedem Satz gültige Wiederholungen und ein Gewicht über 0 eintragen.'; return; }
     if (!ents.length) { msg.textContent = 'Es sind keine Sätze eingetragen.'; return; }
     ents.forEach(function (e) { state.entries.push(e); });
-    if (s0) patchDay(bf.day, { start: s0.toISOString(), end: e0.toISOString(), rating: bf.rating });
+    if (s0) patchDay(bf.day, { start: s0.toISOString(), end: e0.toISOString() });
     saveLocal();
     var day = bf.day;
     state.bf = null;
@@ -2171,7 +2251,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   function muscleScores(ents) {
     var sc = {};
     ents.forEach(function (e) {
-      var m = machineById(e.m); if (!m) return;
+      var m = machineById(e.m); if (!m || isCardioM(m)) return;
       m.primary.forEach(function (g) { sc[g] = (sc[g] || 0) + 1; });
       m.secondary.forEach(function (g) { if (m.primary.indexOf(g) < 0) sc[g] = (sc[g] || 0) + 0.5; });
     });
@@ -2205,7 +2285,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   }
   function renderBody(box, ents, title, emptyText) {
     var sc = muscleScores(ents), keys = Object.keys(sc).sort(function (a, b) { return sc[b] - sc[a]; });
-    var kids = [h('h2', { text: title })];
+    var kids = title ? [h('h2', { text: title })] : [];
     if (!keys.length) {
       kids.push(h('p', { class: 'empty', text: emptyText }));
     } else {
@@ -2244,10 +2324,20 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       })(d);
     }
     $('cal').replaceChildren.apply($('cal'), cells);
+    renderCalBody();
     var mn = new Date(y, m, 1).toLocaleDateString('de-DE', { month: 'long' });
     $('cal-sum').textContent = monthDays ? mn + ': ' + monthDays + (monthDays === 1 ? ' Trainingstag' : ' Trainingstage') + ', ' + monthSets + ' Sätze' : 'Im ' + mn + ' ist noch kein Training eingetragen.';
   }
+  function renderCalBody() {
+    var r = state.cbRange, to = r === 'day' ? state.day : T(), from = r === 'day' ? state.day : addDays(T(), -(Number(r) - 1));
+    document.querySelectorAll('[data-crange]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-crange') === String(r) ? 'true' : 'false'); });
+    var ents = state.entries.filter(function (e) { var k = dayKey(e.ts); return k >= from && k <= to && !isCardio(e); });
+    renderBody($('cal-body-card'), ents, r === 'day' ? 'Körperschema, ' + dayLong(state.day) : 'Körperschema, ' + r + ' Tage', 'In diesem Zeitraum noch kein Satz.');
+  }
   function bindCal() {
+    document.querySelectorAll('[data-crange]').forEach(function (b) {
+      b.addEventListener('click', function () { var v = b.getAttribute('data-crange'); state.cbRange = v === 'day' ? 'day' : Number(v); renderCalBody(); });
+    });
     $('cal-prev').addEventListener('click', function () { state.calM -= 1; if (state.calM < 0) { state.calM = 11; state.calY -= 1; } renderCal(); });
     $('cal-next').addEventListener('click', function () { state.calM += 1; if (state.calM > 11) { state.calM = 0; state.calY += 1; } renderCal(); });
   }
@@ -2297,51 +2387,56 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
     var trainKeys = {};
     ents.forEach(function (e) { trainKeys[dayKey(e.ts)] = 1; });
-    var timeMs = 0, ratings = [], kcal = 0, hasKcal = false, km = 0, hasKm = false;
+    var sents = ents.filter(function (e) { return !isCardio(e); }), cents = ents.filter(isCardio);
+    var timeMs = 0, kcal = 0, hasKcal = false, cMin = 0, cKm = 0;
     dayKeys.forEach(function (k) {
-      var d = state.days[k], c = d.cardio || {};
+      var d = state.days[k];
       if (d.start) trainKeys[k] = 1;
       if (d.start && d.end) timeMs += Math.max(0, new Date(d.end) - new Date(d.start));
-      if (typeof d.rating === 'number') ratings.push(d.rating);
-      var t = kcalTotal(k); if (t != null) { kcal += t; hasKcal = true; }
-      if (num(c.km) != null) { km += c.km; hasKm = true; }
     });
+    var kk = {};
+    Object.keys(trainKeys).concat(dayKeys).forEach(function (k) { if (k >= from && k <= to) kk[k] = 1; });
+    if (!demo) Object.keys(kk).forEach(function (k) { var t = kcalTotal(k); if (t != null) { kcal += t; hasKcal = true; } });
+    cents.forEach(function (e) { cMin += e.reps; cKm += e.kg; });
+    var cdev = {};
+    cents.forEach(function (e) { var o = cdev[e.m] = cdev[e.m] || { min: 0, km: 0, kc: 0 }; o.min += e.reps; o.km += e.kg; o.kc += e.kc || 0; });
 
     $('sum-title').textContent = isDay ? dayLong(state.day) : 'Letzte ' + state.range + ' Tage';
     var bike = $('bike-line');
+    var cardioMin = cMin ? fmt(cMin) : '–', cardioMinU = cMin ? 'Min.' : '';
     if (isDay) {
-      var d0 = dayRec(state.day), c0 = d0.cardio || {};
+      var d0 = dayRec(state.day);
       $('summary').replaceChildren(
         statCell('Dauer', d0.start && d0.end ? fmtDur(new Date(d0.end) - new Date(d0.start)) : d0.start ? 'läuft' : '–'),
-        statCell('Sätze', String(ents.length)),
-        statCell('Bewertung', typeof d0.rating === 'number' ? String(d0.rating) : '–', typeof d0.rating === 'number' ? '/ 10' : ''));
+        statCell('Sätze', String(sents.length)),
+        statCell('Cardio', cardioMin, cardioMinU));
       var kt = kcalTotal(state.day);
       $('summary2').replaceChildren(
         statCell('Kalorien', kt == null ? '–' : fmt(kt), kt == null ? '' : 'kcal'),
         statCell('Gewicht', num(d0.bodyWeight) == null ? '–' : fmt(d0.bodyWeight), num(d0.bodyWeight) == null ? '' : 'kg'),
         statCell('Getrunken', num(d0.drinkMl) == null ? '–' : fmt(d0.drinkMl), num(d0.drinkMl) == null ? '' : 'ml'));
-      var bp = [];
-      if (num(c0.min) != null) bp.push(fmt(c0.min) + ' Min.');
-      if (num(c0.km) != null) bp.push(fmt(c0.km) + ' km');
-      if (num(c0.watt) != null) bp.push(fmt(c0.watt) + ' Watt');
-      if (num(c0.kcal) != null) bp.push(fmt(c0.kcal) + ' kcal');
-      bike.hidden = !bp.length;
-      bike.textContent = bp.length ? 'Fahrrad: ' + bp.join(' · ') : '';
     } else {
       $('summary').replaceChildren(
         statCell('Trainingstage', String(Object.keys(trainKeys).length)),
-        statCell('Sätze', String(ents.length)),
+        statCell('Sätze', String(sents.length)),
         statCell('Trainingszeit', timeMs ? fmtDur(timeMs) : '–'));
       $('summary2').replaceChildren(
         statCell('Kalorien', hasKcal ? fmt(kcal) : '–', hasKcal ? 'kcal' : ''),
-        statCell('Ø Bewertung', ratings.length ? fmt(Math.round(ratings.reduce(function (a, b) { return a + b; }, 0) / ratings.length * 10) / 10) : '–', ratings.length ? '/ 10' : ''),
-        statCell('Fahrrad', hasKm ? fmt(Math.round(km * 10) / 10) : '–', hasKm ? 'km' : ''));
-      bike.hidden = true;
+        statCell('Cardio-Zeit', cardioMin, cardioMinU),
+        statCell('Cardio-Strecke', cKm > 0 ? fmt(Math.round(cKm * 10) / 10) : '–', cKm > 0 ? 'km' : ''));
     }
+    var bp = Object.keys(cdev).map(function (id) {
+      var o = cdev[id], mm = machineById(id), p = [fmt(o.min) + ' Min.'];
+      if (o.km > 0) p.push(fmt(Math.round(o.km * 10) / 10) + ' km');
+      if (o.kc > 0) p.push(fmt(o.kc) + ' kcal');
+      return (mm ? mm.name : 'Cardio') + ' ' + p.join(' · ');
+    });
+    bike.hidden = !bp.length;
+    bike.textContent = bp.length ? 'Cardio: ' + bp.join('; ') : '';
 
     var score = {}, ms = machines();
-    ms.forEach(function (m) { m.primary.concat(m.secondary).forEach(function (g) { if (!score[g]) score[g] = { p: 0, s: 0 }; }); });
-    ents.forEach(function (e) {
+    ms.forEach(function (m) { m.primary.concat(m.secondary).forEach(function (g) { if (g !== 'cardio' && !score[g]) score[g] = { p: 0, s: 0 }; }); });
+    sents.forEach(function (e) {
       var m = machineById(e.m); if (!m) return;
       m.primary.forEach(function (g) { score[g].p += 1; });
       m.secondary.forEach(function (g) { if (m.primary.indexOf(g) < 0) score[g].s += 0.5; });
@@ -2349,7 +2444,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     var rows = Object.keys(score).map(function (g) { return { g: g, p: score[g].p, s: score[g].s, t: score[g].p + score[g].s }; })
       .sort(function (a, b) { return b.t - a.t || GL[a.g].localeCompare(GL[b.g], 'de'); });
     var max = Math.max(1, rows.reduce(function (a, x) { return Math.max(a, x.t); }, 0));
-    renderBody($('stats-body'), ents, isDay ? 'Körperschema' : 'Körperschema, ' + state.range + ' Tage', 'In diesem Zeitraum noch kein Satz.');
     $('bars-note').textContent = isDay ? 'Angegeben sind Sätze an diesem Tag.' : 'Angegeben sind Sätze im gewählten Zeitraum.';
     $('bars').replaceChildren.apply($('bars'), rows.map(function (x) {
       return h('div', { class: 'bar-row' + (x.t === 0 ? ' zero' : '') },
@@ -2379,7 +2473,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
       var prog = [];
       ms.forEach(function (m) {
-        var mode = modeOf(m), unit = mode === 'weight' ? 'kg' : mode === 'time' ? 's' : 'Wdh.', perDay = {};
+        var mode = modeOf(m), unit = mode === 'weight' ? 'kg' : mode === 'time' ? 's' : mode === 'cardio' ? 'Min.' : 'Wdh.', perDay = {};
         list.filter(function (e) { return e.m === m.id; }).sort(function (a, b) { return new Date(a.ts) - new Date(b.ts); })
           .forEach(function (e) { var k = dayKey(e.ts); perDay[k] = Math.max(perDay[k] || 0, mode === 'weight' ? e.kg : e.reps); });
         var keys = Object.keys(perDay).sort();
@@ -2509,7 +2603,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       return h('details', { class: 'mdet' },
         h('summary', { class: 'mrow' }, photoEl(m, 'thumb'),
           h('div', null, h('b', { text: mLabel(m) }), chipsFor(m),
-            h('p', { class: 'small muted', style: 'margin-top:4px', text: MODES[modeOf(m)] + (m.db ? ' · je Hantel' : '') + ' · ' + (n ? n + (n === 1 ? ' Satz gespeichert' : ' Sätze gespeichert') : 'noch keine Sätze') }))),
+            h('p', { class: 'small muted', style: 'margin-top:4px', text: MODES[modeOf(m)] + (m.db ? ' · je Hantel' : '') + ' · ' + (modeOf(m) === 'cardio' ? (n ? n + (n === 1 ? ' Einheit gespeichert' : ' Einheiten gespeichert') : 'noch keine Einheiten') : (n ? n + (n === 1 ? ' Satz gespeichert' : ' Sätze gespeichert') : 'noch keine Sätze')) }))),
         h('div', { class: 'minfo' }, big, addRow(m), info, del));
     })));
   }
@@ -2561,12 +2655,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         });
         return h('div', null, h('span', { text: label }), inp);
       };
-      var cells = [mk('sets', 'Sätze', p.sets, 12), mk('reps', mode === 'time' ? 'Sekunden' : 'Wdh.', p.reps, mode === 'time' ? 3600 : 300)];
+      var cells = mode === 'cardio' ? [] : [mk('sets', 'Sätze', p.sets, 12), mk('reps', mode === 'time' ? 'Sekunden' : 'Wdh.', p.reps, mode === 'time' ? 3600 : 300)];
       if (mode === 'weight') cells.push(mk('kg', m.db ? 'kg je Hantel' : 'kg', p.kg, 500));
       return h('div', { class: 'pl' },
         h('div', { class: 'plhead' }, h('b', { text: mLabel(m) }),
           h('button', { type: 'button', class: 'iconbtn sm', 'aria-label': mLabel(m) + ' aus dem Training nehmen', text: '×', onclick: function () { setList(getList().filter(function (x) { return x.m !== p.m; })); saveLocal(); renderPlanEditor(kind); } })),
-        h('div', { class: 'vals', style: '--cols:' + cells.length }, cells));
+        cells.length ? h('div', { class: 'vals', style: '--cols:' + cells.length }, cells) : h('p', { class: 'small muted', text: 'Cardio: Dauer und Strecke trägst du beim Training ein.' }));
     });
     box.replaceChildren(
       chips, scroller,
@@ -2620,7 +2714,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     $('add-form').addEventListener('submit', function (ev) {
       ev.preventDefault();
       var name = $('new-name').value.trim(), msg = $('add-msg');
-      var prim = checked('primary'), sec = checked('secondary').filter(function (g) { return prim.indexOf(g) < 0; });
+      var isC = $('new-mode').value === 'cardio';
+      var prim = isC ? ['cardio'] : checked('primary'), sec = isC ? [] : checked('secondary').filter(function (g) { return prim.indexOf(g) < 0; });
       if (!name) { msg.textContent = 'Bitte einen Namen eingeben.'; $('new-name').focus(); return; }
       if (!prim.length) { msg.textContent = 'Bitte mindestens einen Hauptmuskel wählen.'; return; }
       msg.textContent = '';
