@@ -167,6 +167,17 @@ svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-widt
 .srow.done .cell { background: transparent; border-color: transparent; color: var(--muted); }
 .ck { min-height: 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); font: 600 17px var(--font-head); cursor: pointer; }
 .srow.done .ck { background: var(--ok); border-color: var(--ok); color: var(--ok-ink); }
+.addrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0; }
+.addrow .small { flex-basis: 100%; }
+.addrow .btn { min-height: 32px; padding: 0 10px; font-size: 12.5px; }
+.addrow .btn[aria-pressed="true"] { background: var(--violet); color: var(--on-v); border-color: transparent; }
+.listtools { display: flex; flex-direction: column; gap: 8px; margin-bottom: 4px; }
+.listtools .datefield { display: flex; align-items: center; gap: 8px; }
+.listtools .datefield label { font: 500 12px var(--font-body); color: var(--muted); white-space: nowrap; }
+.qa { border-top: 1px solid var(--line); padding: 8px 0; }
+.qa:first-of-type { border-top: 0; }
+.qa summary { font: 600 13.5px var(--font-body); cursor: pointer; }
+.qa p { margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: var(--ink); }
 .sw { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
 .sw .swt { font: 700 26px var(--font-head); color: var(--violet); letter-spacing: 0.02em; }
 .sw .swl { display: block; font: 500 11.5px var(--font-body); color: var(--muted); margin-top: 2px; }
@@ -665,14 +676,40 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     <details class="card rowd">
       <summary><span class="rt">Daten sichern und übertragen</span></summary>
       <div class="rbody">
-        <p class="small muted">Alle Daten liegen nur auf diesem Gerät. Mit der Sicherung kopierst du sie als Text, zum Beispiel in eine Notiz, und kannst sie hier oder in einer anderen Version der App wieder einfügen.</p>
-        <button type="button" class="btn" id="exp-btn">Sicherung erzeugen und kopieren</button>
+        <p class="small muted">Alle Daten liegen nur auf diesem Gerät. Mit „Sicherung als Datei speichern“ legst du eine Datei an, zum Beispiel in „Dateien“ oder iCloud Drive. Mit „Sicherung aus Datei laden“ holst du sie wieder zurück. Das geht auch als Text zum Kopieren.</p>
+        <button type="button" class="btn" id="file-save">Sicherung als Datei speichern</button>
+        <button type="button" class="btn" id="file-load">Sicherung aus Datei laden</button>
+        <input type="file" id="file-in" accept=".json,application/json,text/plain" hidden>
+        <button type="button" class="btn" id="exp-btn">Sicherung als Text kopieren</button>
         <div class="field"><label for="exp-text">Sicherung oder Text zum Einfügen</label><textarea id="exp-text" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Hier erscheint die Sicherung. Zum Wiederherstellen den Text hier einfügen."></textarea></div>
         <button type="button" class="btn" id="imp-btn">Aus Text wiederherstellen</button>
         <p class="msg" id="imp-msg" role="alert"></p>
       </div>
     </details>
-    <p class="verline">Kasi · Version 5</p>
+    <details class="card rowd">
+      <summary><span class="rt">Fragen und Antworten</span></summary>
+      <div class="rbody">
+        <details class="qa"><summary>Was kann die App?</summary><p>Mein Krafttraining ist dein persönliches Trainingstagebuch: Du wählst Geräte und Übungen, trägst Sätze mit Wiederholungen und Gewicht ein, stoppst die Trainingszeit und siehst später im Kalender und in der Auswertung, was du wann trainiert hast und welche Muskeln dran waren.</p></details>
+        <details class="qa"><summary>Wo liegen meine Daten?</summary><p>Nur auf diesem Gerät, im Speicher des Browsers. Es gibt kein Konto und keinen Server. Wenn du die Browserdaten der Seite löschst oder das Gerät wechselst, sind die Daten weg. Mach deshalb ab und zu eine Sicherung (siehe unten).</p></details>
+        <details class="qa"><summary>Wie starte ich ein Training?</summary><p>Auf „Start“ unten links tippst du „Training starten“ und wählst Gym-Training, Zuhause-Training oder Individuell. Die Zeit läuft ab dann mit. Hast du ein Training für heute zusammengestellt, erscheint es als eigene Auswahl ganz oben.</p></details>
+        <details class="qa"><summary>Wie trage ich einen Satz ein?</summary><p>Tippe die Übung an. Trage Wiederholungen und, wenn die Übung ein Gewicht hat, die Kilos ein, und tippe dann den Haken rechts. Der Satz ist gespeichert und die Satzpause startet. Mit − und + bei „Satz“ fügst du Sätze hinzu oder nimmst sie weg. Bei Kurzhanteln trägst du das Gewicht pro Hantel ein.</p></details>
+        <details class="qa"><summary>Was ist die Satzpause?</summary><p>Nach jedem Satz läuft ein Countdown, damit du dich ausruhst. Am Ende gibt es einen Ton. Länge, Ton und „Bildschirm an“ stellst du ganz oben in diesen Einstellungen unter „Satzpause“ ein.</p></details>
+        <details class="qa"><summary>Wie funktionieren Übungen auf Zeit, zum Beispiel der Unterarmstütz?</summary><p>Bei solchen Übungen stehen im Satz Sekunden statt Wiederholungen. Tippe „Start“, halte die Position und tippe „Stopp“. Die Zeit landet im Feld des Satzes, du kannst sie auch von Hand ändern. Danach tippst du den Haken.</p></details>
+        <details class="qa"><summary>Wie lege ich mein Gym- oder Zuhause-Training fest?</summary><p>In den Einstellungen findest du die Zeilen „Gym-Training“ und „Zuhause-Training“. Wähle oben die Muskelgruppen und tippe die Fotos der Übungen an, die du immer machen willst. Dort stellst du auch Sätze, Wiederholungen und Gewicht ein. Die Auswahl bleibt, bis du sie änderst. Dieselben Übungen kannst du auch unter „Alle Übungen und Geräte“ hinzufügen.</p></details>
+        <details class="qa"><summary>Kann ich heute noch eine Übung dazunehmen?</summary><p>Ja. Im laufenden Training tippst du „+ Weitere Übung hinzufügen“. Die Übung gilt nur für diesen Tag, dein gespeichertes Standardtraining ändert sich nicht.</p></details>
+        <details class="qa"><summary>Wie finde ich eine Übung und wie füge ich sie hinzu?</summary><p>Öffne in den Einstellungen „Alle Übungen und Geräte“. Wähle oben die Muskelgruppe, dann siehst du nur die passenden Übungen. Tippe eine Übung an, dann erscheinen Foto, Beschreibung und die Knöpfe „Zu Gym“, „Zu Zuhause“ und „Zu Tag“. Den Tag wählst du oben in der Liste.</p></details>
+        <details class="qa"><summary>Wie stelle ich ein Training für einen bestimmten Tag zusammen?</summary><p>Wähle in „Alle Übungen und Geräte“ oben den Tag und tippe bei den Übungen auf „Zu Tag“. An diesem Tag steht beim Start „Training für heute“ ganz oben. Alle Tage mit Übungen siehst du auch unter „Training planen“.</p></details>
+        <details class="qa"><summary>Wie plane ich ein Training mit Erinnerung?</summary><p>Auf der Startseite tippst du „Training planen“, oder du tippst im Kalender auf einen Tag in der Zukunft. Wähle Uhrzeit und Art. Mit „In Kalender“ legst du einen Termin mit Erinnerung 30 Minuten vorher in den iPhone-Kalender.</p></details>
+        <details class="qa"><summary>Wie beende ich das Training und was ist die Bewertung?</summary><p>Tippe „Training beenden“. Danach kannst du das Training von 0 (ganz schlecht) bis 10 (sehr gut) bewerten. Start, Ende und Dauer speichert die App für den Tag.</p></details>
+        <details class="qa"><summary>Ich habe ein Training vergessen. Kann ich es nachtragen?</summary><p>Ja. Im Kalender wählst du den Tag und tippst „Training nachtragen“. Dort suchst du die Übungen nach Muskelgruppe aus, trägst Sätze ein und kannst Beginn, Ende und Bewertung dazuschreiben.</p></details>
+        <details class="qa"><summary>Was sind die Tageswerte?</summary><p>Auf der Startseite tippst du „Tageswerte heute“. Dort trägst du Fahrrad (Dauer, Kilometer, Watt, Kalorien), Körpergewicht, getrunkene Milliliter und Kalorien des Krafttrainings ein. Sie werden pro Tag gespeichert.</p></details>
+        <details class="qa"><summary>Was zeigt die Auswertung?</summary><p>Die Ansicht für 7 Tage, 30 Tage und den einzelnen Tag. Die Figur ist nach Muskelgruppen eingefärbt: Je mehr Sätze, desto kräftiger die Farbe. Die Figur siehst du auch beim letzten Training und im Kalender am Tag.</p></details>
+        <details class="qa"><summary>Wie lege ich eine neue Übung oder ein neues Gerät an?</summary><p>In den Einstellungen öffnest du „Neue Übung oder neues Gerät“. Gib Name, Muskelgruppen und Art ein (mit Gewicht, Körpergewicht oder auf Zeit) und mach optional ein Foto. Danach steht die Übung überall zur Auswahl.</p></details>
+        <details class="qa"><summary>Wie sichere ich meine Daten oder ziehe auf ein neues Handy um?</summary><p>Öffne „Daten sichern und übertragen“. Tippe „Sicherung als Datei speichern“ und lege die Datei in „Dateien“ oder iCloud Drive ab. Auf dem neuen Gerät öffnest du dieselbe App, tippst „Sicherung aus Datei laden“, wählst die Datei und bestätigst mit „Aus Text wiederherstellen“. Alle bisherigen Daten auf dem Gerät werden dabei ersetzt.</p></details>
+        <details class="qa"><summary>Wie bekomme ich die App aufs Home-Bildschirm?</summary><p>Öffne die Seite in Safari, tippe auf Teilen und dann „Zum Home-Bildschirm“. Danach startet sie wie eine normale App. Sie ist für das Hochformat gedacht, im Querformat erscheint ein Hinweis.</p></details>
+      </div>
+    </details>
+    <p class="verline">Kasi · Version 6</p>
   </section>
 </div>
 
@@ -934,7 +971,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   var LS2 = 'krafttraining-v2', LS1 = 'krafttraining-v1', SETTINGS_V = 4;
   var now0 = new Date();
   var state = {
-    custom: [], entries: [], days: {}, plan: [], planHome: [], planned: [], planSel: null,
+    custom: [], entries: [], days: {}, plan: [], planHome: [], planned: [], planSel: null, dayPlans: {}, listCats: [], listDate: null,
     settings: { restSec: 90, sound: true, awake: true, v: SETTINGS_V }, rest: null,
     day: dayKey(now0), dayAuto: true, screen: 'home', tab: 'home', back: 'home',
     range: 7, calY: now0.getFullYear(), calM: now0.getMonth(),
@@ -1032,6 +1069,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     return o;
   }
   function applyData(d) {
+    state.dayPlans = {};
+    if (d.dayPlans && typeof d.dayPlans === 'object') Object.keys(d.dayPlans).forEach(function (k) {
+      var a = d.dayPlans[k];
+      if (/^\d{4}-\d{2}-\d{2}$/.test(k) && k >= dayKey(new Date()) && Array.isArray(a)) {
+        a = a.filter(function (x, i) { return typeof x === 'string' && a.indexOf(x) === i; });
+        if (a.length) state.dayPlans[k] = a;
+      }
+    });
     state.planned = (Array.isArray(d.planned) ? d.planned : []).map(function (p) {
       if (!p || !/^\d{4}-\d{2}-\d{2}$/.test(p.date) || !/^\d{2}:\d{2}$/.test(p.time)) return null;
       return { id: String(p.id || ('p' + p.date + p.time)), date: p.date, time: p.time, type: TYPE_LABEL[p.type] ? p.type : 'gym' };
@@ -1061,7 +1106,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     } catch (e) { /* ohne Speicher weiterarbeiten */ }
   }
   function snapshot() {
-    return { custom: state.custom, entries: state.entries, days: state.days, plan: state.plan, planHome: state.planHome, planned: state.planned, settings: state.settings };
+    return { custom: state.custom, entries: state.entries, days: state.days, plan: state.plan, planHome: state.planHome, planned: state.planned, dayPlans: state.dayPlans, settings: state.settings };
   }
   var warned = false;
   function saveLocal() {
@@ -1519,6 +1564,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       toast('Kalender-Datei erstellt. Öffnet sich nichts, geht das nur in der GitHub-Version der App.');
     } catch (e) { toast('Die Kalender-Datei konnte hier nicht erstellt werden.'); }
   }
+  function dayItems(k) {
+    return (state.dayPlans[k] || []).filter(function (mid) { return machineById(mid); }).map(mkItem);
+  }
   function renderPlanCard() {
     var box = $('plan-card'), list = upcoming().slice(0, 3);
     var kids = [h('h2', { text: 'Geplant' })];
@@ -1563,6 +1611,15 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
           h('button', { type: 'button', class: 'btn', text: 'In Kalender', onclick: function () { exportIcs(p); } }),
           h('button', { type: 'button', class: 'btn', text: 'Löschen', onclick: function () { state.planned = state.planned.filter(function (x) { return x.id !== p.id; }); saveLocal(); renderPlan(); } }))));
     });
+    var dkeys = Object.keys(state.dayPlans).filter(function (k) { return k >= T() && dayItems(k).length; }).sort();
+    if (dkeys.length) {
+      kids.push(h('h3', { style: 'margin:14px 0 4px;font:600 13px var(--font-head)', text: 'Übungen für bestimmte Tage' }));
+      dkeys.forEach(function (k) {
+        kids.push(h('div', { class: 'plrow' },
+          h('div', null, h('b', { text: dayLong(k) }), h('span', { class: 'small muted', text: state.dayPlans[k].map(function (id) { var m = machineById(id); return m ? mLabel(m) : null; }).filter(Boolean).join(', ') })),
+          h('div', { class: 'plbtns' }, h('button', { type: 'button', class: 'btn', text: 'Leeren', onclick: function () { delete state.dayPlans[k]; saveLocal(); renderPlan(); } }))));
+      });
+    }
     kids.push(h('p', { class: 'small muted', style: 'margin-top:8px', text: '„In Kalender“ legt einen Termin mit Erinnerung 30 Minuten vorher in deinen iPhone-Kalender. Das funktioniert in der GitHub-Version der App.' }));
     lst.replaceChildren.apply(lst, kids);
   }
@@ -1583,7 +1640,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         h('span', { class: 'chev', 'aria-hidden': 'true', text: '›' }));
     }
     var box = $('choices'), todayPlan = plannedOn(T());
-    box.replaceChildren(
+    var dp = dayItems(T());
+    box.replaceChildren.apply(box, [
+      dp.length ? choice('free', 'Training für heute', dp.length + (dp.length === 1 ? ' Übung' : ' Übungen') + ', von dir zusammengestellt', function () { startTraining('free', dp); }) : null,
       todayPlan.length ? h('p', { class: 'small', style: 'text-align:center;margin:0 0 4px', text: 'Heute geplant: ' + todayPlan.map(function (p) { return p.time + ' Uhr · ' + TYPE_LABEL[p.type]; }).join(', ') }) : null,
       choice('gym', 'Gym-Training', gym.length ? gym.length + (gym.length === 1 ? ' Gerät' : ' Geräte') + ' aus deinem Plan' : 'Noch nicht festgelegt, tippe zum Einrichten', function () {
         if (!gym.length) { go('settings'); toast('Lege dein Gym-Training hier fest.'); return; }
@@ -1596,7 +1655,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       choice('free', 'Individuell', 'Muskelgruppen oder Übungen frei wählen', function () {
         state.pick = { sel: [], cats: [], mode: 'new' };
         go('pick');
-      }));
+      })].filter(Boolean));
   }
 
   /* ---------- Übungen wählen ---------- */
@@ -2387,7 +2446,50 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   }
   function renderMachineList() {
     var box = $('machine-list');
-    box.replaceChildren.apply(box, machines().map(function (m) {
+    if (!state.listDate || state.listDate < T()) state.listDate = upcoming().length ? upcoming()[0].date : addDays(T(), 1);
+    var lc = state.listCats, want = [];
+    CATS.forEach(function (c) { if (lc.indexOf(c[0]) >= 0) want = want.concat(c[2]); });
+    var fchips = h('div', { class: 'chips hchips', role: 'group', 'aria-label': 'Muskelgruppen filtern' }, CATS.map(function (c) {
+      return h('button', { type: 'button', class: 'tgl sm', 'aria-pressed': lc.indexOf(c[0]) >= 0 ? 'true' : 'false', text: c[1],
+        onclick: function () { var i = lc.indexOf(c[0]); if (i >= 0) lc.splice(i, 1); else lc.push(c[0]); renderMachineList(); } });
+    }));
+    var dIn = h('input', { id: 'list-date', type: 'date', min: T() });
+    dIn.value = state.listDate;
+    dIn.addEventListener('change', function () { if (dIn.value && dIn.value >= T()) { state.listDate = dIn.value; renderMachineList(); } });
+    var tools = h('div', { class: 'listtools' }, fchips,
+      h('div', { class: 'datefield' }, h('label', { for: 'list-date', text: 'Für den Tag:' }), dIn));
+    var shown = machines().filter(function (m) { return !want.length || m.primary.some(function (g) { return want.indexOf(g) >= 0; }); });
+    var cnt = h('p', { class: 'small muted', text: shown.length + (shown.length === 1 ? ' Übung' : ' Übungen') + (want.length ? ' für die gewählten Muskelgruppen' : ' insgesamt') });
+    var addRow = function (m) {
+      var mk = function (kind, txt, onTxt) {
+        var inList = function () { return (kind === 'gym' ? state.plan : state.planHome).some(function (x) { return x.m === m.id; }); };
+        var b = h('button', { type: 'button', class: 'btn', 'aria-pressed': inList() ? 'true' : 'false', text: inList() ? onTxt : txt });
+        b.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          var list = kind === 'gym' ? state.plan : state.planHome;
+          var next = inList() ? list.filter(function (x) { return x.m !== m.id; }) : list.concat([mkItem(m.id)]);
+          if (kind === 'gym') state.plan = next; else state.planHome = next;
+          saveLocal();
+          var on = inList(); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = on ? onTxt : txt;
+          if ($('plan-' + kind)) renderPlanEditor(kind);
+          toast(on ? mLabel(m) + ' ist im ' + (kind === 'gym' ? 'Gym' : 'Zuhause') + '-Training' : mLabel(m) + ' ist nicht mehr im ' + (kind === 'gym' ? 'Gym' : 'Zuhause') + '-Training');
+        });
+        return b;
+      };
+      var dayOn = function () { return (state.dayPlans[state.listDate] || []).indexOf(m.id) >= 0; };
+      var dBtn = h('button', { type: 'button', class: 'btn', 'aria-pressed': dayOn() ? 'true' : 'false', text: dayOn() ? 'Am Tag ✓' : 'Zu Tag ' + dayLabel(state.listDate) });
+      dBtn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        var a = state.dayPlans[state.listDate] || [];
+        if (dayOn()) a = a.filter(function (x) { return x !== m.id; }); else a = a.concat([m.id]);
+        if (a.length) state.dayPlans[state.listDate] = a; else delete state.dayPlans[state.listDate];
+        saveLocal();
+        var on = dayOn(); dBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); dBtn.textContent = on ? 'Am Tag ✓' : 'Zu Tag ' + dayLabel(state.listDate);
+        toast(on ? mLabel(m) + ' ist für ' + dayLabel(state.listDate) + ' eingeplant' : mLabel(m) + ' ist für ' + dayLabel(state.listDate) + ' entfernt');
+      });
+      return h('div', { class: 'addrow' }, h('span', { class: 'small muted', text: 'Hinzufügen zu:' }), mk('gym', 'Gym', 'Gym ✓'), mk('home', 'Zuhause', 'Zuhause ✓'), dBtn);
+    };
+    box.replaceChildren.apply(box, [tools, cnt].concat(shown.map(function (m) {
       var n = state.entries.filter(function (e) { return e.m === m.id; }).length, armed = false, del = null;
       if (m.custom) {
         del = h('button', { type: 'button', class: 'btn danger', text: 'Entfernen' });
@@ -2408,8 +2510,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         h('summary', { class: 'mrow' }, photoEl(m, 'thumb'),
           h('div', null, h('b', { text: mLabel(m) }), chipsFor(m),
             h('p', { class: 'small muted', style: 'margin-top:4px', text: MODES[modeOf(m)] + (m.db ? ' · je Hantel' : '') + ' · ' + (n ? n + (n === 1 ? ' Satz gespeichert' : ' Sätze gespeichert') : 'noch keine Sätze') }))),
-        h('div', { class: 'minfo' }, big, info, del));
-    }));
+        h('div', { class: 'minfo' }, big, addRow(m), info, del));
+    })));
   }
   function renderPlanEditor(kind) {
     var box = $('plan-' + kind);
@@ -2546,6 +2648,44 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       var done = function () { msg.style.color = 'var(--ok)'; msg.textContent = 'Sicherung kopiert. Füge sie zum Beispiel in eine Notiz ein.'; };
       var fail = function () { msg.style.color = ''; msg.textContent = 'Der Text ist markiert. Bitte von Hand kopieren.'; };
       try { navigator.clipboard.writeText(t).then(done, fail); } catch (e) { fail(); }
+    });
+    $('file-save').addEventListener('click', function () {
+      var t = JSON.stringify(Object.assign({ app: 'krafttraining', v: SETTINGS_V }, snapshot())), msg = $('imp-msg');
+      var name = 'Krafttraining-Sicherung-' + T() + '.json';
+      var viaLink = function () {
+        try {
+          var url = URL.createObjectURL(new Blob([t], { type: 'application/json' }));
+          var a = document.createElement('a'); a.href = url; a.download = name;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+          msg.style.color = 'var(--ok)'; msg.textContent = 'Datei „' + name + '“ wird gespeichert. Du findest sie in „Dateien“ im Ordner „Downloads“.';
+        } catch (e) { msg.style.color = ''; msg.textContent = 'Das Speichern als Datei hat nicht geklappt. Nimm „Sicherung als Text kopieren“.'; }
+      };
+      try {
+        var f = new File([t], name, { type: 'application/json' });
+        if (navigator.canShare && navigator.canShare({ files: [f] })) {
+          navigator.share({ files: [f], title: name }).then(function () { msg.style.color = 'var(--ok)'; msg.textContent = 'Sicherung geteilt. Wähle „In Dateien sichern“, um sie abzulegen.'; }, function (e) { if (!e || e.name !== 'AbortError') viaLink(); });
+          return;
+        }
+      } catch (e) { /* weiter mit Link */ }
+      viaLink();
+    });
+    $('file-load').addEventListener('click', function () { $('file-in').value = ''; $('file-in').click(); });
+    $('file-in').addEventListener('change', function () {
+      var f = $('file-in').files && $('file-in').files[0], msg = $('imp-msg');
+      if (!f) return;
+      var rd = new FileReader();
+      rd.onload = function () {
+        var txt = String(rd.result || ''), d = null;
+        try { d = JSON.parse(txt.trim()); } catch (e) { d = null; }
+        if (!d || typeof d !== 'object' || (!Array.isArray(d.entries) && !d.days)) { msg.style.color = ''; msg.textContent = 'Das ist keine gültige Sicherung.'; return; }
+        $('exp-text').value = txt;
+        armed = false; clearTimeout(armTimer);
+        msg.style.color = 'var(--ok)';
+        msg.textContent = 'Datei gelesen: ' + (Array.isArray(d.entries) ? d.entries.length : 0) + ' Sätze. Tippe jetzt „Aus Text wiederherstellen“ und bestätige noch einmal.';
+      };
+      rd.onerror = function () { msg.style.color = ''; msg.textContent = 'Die Datei konnte nicht gelesen werden.'; };
+      rd.readAsText(f);
     });
     $('imp-btn').addEventListener('click', function () {
       var msg = $('imp-msg'), d;
