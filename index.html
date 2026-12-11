@@ -419,6 +419,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .minfo { padding: 0 0 12px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
 .minfo .mphoto { width: 100%; max-height: 220px; object-fit: contain; background: #fff; border-radius: 10px; }
 .minfo .btn { align-self: flex-end; }
+.confirm { position: fixed; inset: 0; z-index: 60; background: rgba(15, 12, 30, 0.6); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.confirm-box { background: var(--card, #fff); color: var(--text, inherit); border-radius: 16px; padding: 20px; max-width: 340px; width: 100%; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+.confirm-box p { margin: 0 0 16px; font-weight: 600; line-height: 1.4; }
+.confirm-btns { display: flex; gap: 10px; }
+.confirm-btns .btn { flex: 1; }
 .lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(15, 12, 30, 0.88); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: max(16px, env(safe-area-inset-top, 0px)) 16px max(16px, env(safe-area-inset-bottom, 0px)); cursor: pointer; }
 .lightbox img { max-width: 100%; max-height: 80dvh; object-fit: contain; background: #fff; border-radius: 12px; }
 .lightbox p { color: rgba(255, 255, 255, 0.75); font-size: 12px; margin: 0; }
@@ -530,6 +535,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       <div class="grid2">
         <div class="field"><label for="d-weight">Körpergewicht (kg)</label><input id="d-weight" type="text" inputmode="decimal" autocomplete="off" placeholder="z. B. 84,2"></div>
         <div class="field"><label for="d-kcal">Kalorien Krafttraining (kcal)</label><input id="d-kcal" type="text" inputmode="numeric" autocomplete="off" placeholder="z. B. 320"></div>
+        <div class="field" style="grid-column: 1 / -1"><label for="d-bb">Body Battery (0 bis 100, von der Garmin)</label><input id="d-bb" type="text" inputmode="numeric" autocomplete="off" placeholder="z. B. 72"></div>
         <div class="field" style="grid-column: 1 / -1">
           <label for="d-drink">Getrunken (Milliliter)</label>
           <input id="d-drink" type="text" inputmode="numeric" autocomplete="off" placeholder="z. B. 2000">
@@ -583,6 +589,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       <dl class="sumrow" id="summary"></dl>
       <dl class="sumrow" id="summary2"></dl>
       <p class="small muted num" id="bike-line" style="margin-top:12px" hidden></p>
+      <p class="small muted num" id="bb-line" style="margin-top:6px" hidden></p>
     </section>
     <section class="card" aria-label="Trainierte Muskelgruppen">
       <h2>Muskelgruppen</h2>
@@ -696,7 +703,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         <details class="qa"><summary>Wie plane ich ein Training mit Erinnerung?</summary><p>Auf der Startseite tippst du „Training planen“, oder du tippst im Kalender auf einen Tag in der Zukunft. Wähle Uhrzeit und Art. Mit „In Kalender“ legst du einen Termin mit Erinnerung 30 Minuten vorher in den iPhone-Kalender.</p></details>
         <details class="qa"><summary>Wie beende ich das Training?</summary><p>Tippe „Training beenden“. Start, Ende und Dauer speichert die App für den Tag.</p></details>
         <details class="qa"><summary>Ich habe ein Training vergessen. Kann ich es nachtragen?</summary><p>Ja. Im Kalender wählst du den Tag und tippst „Training nachtragen“. Dort suchst du die Übungen nach Muskelgruppe aus, trägst Sätze ein und kannst Beginn und Ende dazuschreiben. Cardio-Geräte trägst du am Trainingstag selbst ein.</p></details>
-        <details class="qa"><summary>Was sind die Tageswerte?</summary><p>Auf der Startseite tippst du „Tageswerte heute“. Dort trägst du Körpergewicht, getrunkene Milliliter und die Kalorien des Krafttrainings ein. Sie werden pro Tag gespeichert.</p></details>
+        <details class="qa"><summary>Was sind die Tageswerte?</summary><p>Auf der Startseite tippst du „Tageswerte heute“. Dort trägst du Körpergewicht, Body Battery (0 bis 100, von deiner Garmin), getrunkene Milliliter und die Kalorien des Krafttrainings ein. Sie werden pro Tag gespeichert.</p></details>
         <details class="qa"><summary>Wie trage ich Cardio ein (Fahrrad, Laufband, Crosstrainer, Rudern)?</summary><p>Cardio-Geräte sind normale Übungen in der Gruppe „Cardio“. Wähle sie beim Training starten oder füge sie zu Gym, Zuhause oder einem Tag hinzu. Tippe das Gerät an und trage Dauer, Strecke und, wenn du magst, Watt und Kalorien ein. Die Kalorien zählen zu den Tageskalorien. Weitere Cardio-Geräte legst du unter „Neue Übung oder neues Gerät“ mit der Art „Cardio“ an.</p></details>
         <details class="qa"><summary>Was zeigt die Auswertung?</summary><p>Die Ansicht für 7 Tage, 30 Tage und den einzelnen Tag. Die Figur ist nach Muskelgruppen eingefärbt: Je mehr Sätze, desto kräftiger die Farbe. Die Figur siehst du auch beim letzten Training und im Kalender am Tag.</p></details>
         <details class="qa"><summary>Wie lege ich eine neue Übung oder ein neues Gerät an?</summary><p>In den Einstellungen öffnest du „Neue Übung oder neues Gerät“. Gib Name, Muskelgruppen und Art ein (mit Gewicht, Körpergewicht oder auf Zeit) und mach optional ein Foto. Danach steht die Übung überall zur Auswahl.</p></details>
@@ -705,7 +712,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         <details class="qa"><summary>Funktioniert die App auch auf Android?</summary><p>Ja, sie ist eine normale Web-App und läuft in Chrome. Die Sicherung als Datei landet im Teilen-Menü oder im Ordner „Downloads“. Die Erinnerung in der Kalenderdatei hängt von deiner Kalender-App ab, und Ton und „Bildschirm an“ hängen vom Browser ab. Deine Daten liegen pro Gerät, auf dem Handy deiner Familie startet die App also leer.</p></details>
       </div>
     </details>
-    <p class="verline">Kasi · Version 8</p>
+    <p class="verline">Kasi · Version 9</p>
   </section>
 </div>
 
@@ -718,6 +725,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   </div>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="confirm" id="confirm" role="alertdialog" aria-modal="true" aria-labelledby="confirm-msg" hidden><div class="confirm-box"><p id="confirm-msg"></p><div class="confirm-btns"><button type="button" class="btn" id="confirm-no">Abbrechen</button><button type="button" class="btn danger" id="confirm-yes">Löschen</button></div></div></div>
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Gerätebild groß" hidden><img id="lightbox-img" alt=""><p>Zum Schließen tippen</p></div>
 <div class="rotate" aria-hidden="true"><p>Bitte das iPhone aufrecht halten</p></div>
 
@@ -1215,6 +1223,19 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   }
 
   var toastTimer;
+  function askDelete(msg, fn, yesLabel) {
+    var box = $('confirm'), yes = $('confirm-yes'), no = $('confirm-no');
+    $('confirm-msg').textContent = msg;
+    yes.textContent = yesLabel || 'Löschen';
+    box.hidden = false;
+    function close() { box.hidden = true; yes.onclick = null; no.onclick = null; box.onclick = null; document.removeEventListener('keydown', key); }
+    function key(ev) { if (ev.key === 'Escape') close(); }
+    document.addEventListener('keydown', key);
+    yes.onclick = function () { close(); fn(); };
+    no.onclick = close;
+    box.onclick = function (ev) { if (ev.target === box) close(); };
+    no.focus();
+  }
   function toast(msg, label, fn) {
     var t = $('toast');
     t.replaceChildren(h('span', { text: msg }));
@@ -1235,9 +1256,15 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
   /* ---------- Rückmeldung nach dem Training ---------- */
   function dayVolume(k) { return entriesOn(k).reduce(function (a, e) { return isCardio(e) ? a : a + e.kg * e.reps; }, 0); }
+  function dayKind(k) {
+    var s = dayRec(k).session;
+    if (s && Array.isArray(s.items) && s.items.length && TYPE_LABEL[s.type]) return s.type;
+    var gym = entriesOn(k).some(function (e) { var m = machineById(e.m); return m && !isCardioM(m) && m.loc === 'gym'; });
+    return gym ? 'gym' : 'home';
+  }
   function prevTrainingDay(k) {
-    var seen = {};
-    state.entries.forEach(function (e) { var x = dayKey(e.ts); if (x < k) seen[x] = 1; });
+    var seen = {}, kind = dayKind(k);
+    state.entries.forEach(function (e) { var x = dayKey(e.ts); if (x < k && !isCardio(e) && dayKind(x) === kind) seen[x] = 1; });
     var arr = Object.keys(seen).sort();
     return arr.length ? arr[arr.length - 1] : null;
   }
@@ -1281,13 +1308,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   function feedbackLines(k) {
     var lines = [], recs = newRecords(k);
     if (recs.length) lines.push('Neuer Höchstwert: ' + recs.slice(0, 3).map(function (x) { return mLabel(x.m) + ' mit ' + fmt(x.kg) + ' kg'; }).join(', ') + '.');
-    var vol = dayVolume(k), pk = prevTrainingDay(k);
+    var vol = dayVolume(k), pk = prevTrainingDay(k), kl = TYPE_LABEL[dayKind(k)];
+    if (vol > 0 && !pk) lines.push('Noch kein früheres ' + kl + ' zum Vergleichen.');
     if (vol > 0 && pk) {
       var pv = dayVolume(pk);
       if (pv > 0) {
         var pct = Math.round((vol / pv - 1) * 100);
-        if (Math.abs(pct) >= 5) lines.push('Du hast rund ' + Math.abs(pct) + ' % ' + (pct > 0 ? 'mehr' : 'weniger') + ' Gewicht bewegt als beim letzten Training (' + dayLabel(pk) + ').');
-        else lines.push('Etwa so viel Gewicht bewegt wie beim letzten Training (' + dayLabel(pk) + ').');
+        if (Math.abs(pct) >= 5) lines.push('Du hast rund ' + Math.abs(pct) + ' % ' + (pct > 0 ? 'mehr' : 'weniger') + ' Gewicht bewegt als beim letzten ' + kl + ' (' + dayLabel(pk) + ').');
+        else lines.push('Etwa so viel Gewicht bewegt wie beim letzten ' + kl + ' (' + dayLabel(pk) + ').');
       }
     }
     var list = entriesOn(k).filter(function (e) { return !isCardio(e); });
@@ -1541,6 +1569,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     var cmin = entriesOn(k).filter(isCardio).reduce(function (a, e) { return a + e.reps; }, 0);
     if (cmin > 0) sub.push('Cardio ' + fmt(cmin) + ' Min.');
     if (num(d.bodyWeight) != null) sub.push(fmt(d.bodyWeight) + ' kg');
+    if (num(d.bodyBattery) != null) sub.push('Battery ' + fmt(d.bodyBattery));
     if (num(d.drinkMl) != null) sub.push(fmt(d.drinkMl) + ' ml');
     var kt = kcalTotal(k);
     if (kt != null) sub.push(fmt(kt) + ' kcal');
@@ -1646,7 +1675,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         h('div', null, h('b', { text: dayLong(p.date) }), h('span', { class: 'small muted', text: p.time + ' Uhr · ' + TYPE_LABEL[p.type] })),
         h('div', { class: 'plbtns' },
           h('button', { type: 'button', class: 'btn', text: 'In Kalender', onclick: function () { exportIcs(p); } }),
-          h('button', { type: 'button', class: 'btn', text: 'Löschen', onclick: function () { state.planned = state.planned.filter(function (x) { return x.id !== p.id; }); saveLocal(); renderPlan(); } }))));
+          h('button', { type: 'button', class: 'btn', text: 'Löschen', onclick: function () { askDelete('Diesen geplanten Termin wirklich löschen?', function () { state.planned = state.planned.filter(function (x) { return x.id !== p.id; }); saveLocal(); renderPlan(); }); } }))));
     });
     var dkeys = Object.keys(state.dayPlans).filter(function (k) { return k >= T() && dayItems(k).length; }).sort();
     if (dkeys.length) {
@@ -1654,7 +1683,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       dkeys.forEach(function (k) {
         kids.push(h('div', { class: 'plrow' },
           h('div', null, h('b', { text: dayLong(k) }), h('span', { class: 'small muted', text: state.dayPlans[k].map(function (id) { var m = machineById(id); return m ? mLabel(m) : null; }).filter(Boolean).join(', ') })),
-          h('div', { class: 'plbtns' }, h('button', { type: 'button', class: 'btn', text: 'Leeren', onclick: function () { delete state.dayPlans[k]; saveLocal(); renderPlan(); } }))));
+          h('div', { class: 'plbtns' }, h('button', { type: 'button', class: 'btn', text: 'Leeren', onclick: function () { askDelete('Die Übungen für diesen Tag wirklich löschen?', function () { delete state.dayPlans[k]; saveLocal(); renderPlan(); }); } }))));
       });
     }
     kids.push(h('p', { class: 'small muted', style: 'margin-top:8px', text: '„In Kalender“ legt einen Termin mit Erinnerung 30 Minuten vorher in deinen iPhone-Kalender. Das funktioniert in der GitHub-Version der App.' }));
@@ -1805,9 +1834,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     var rows = logged.map(function (e, i) {
       return h('li', null, h('span', { class: 'n', text: String(i + 1) }), h('span', { class: 't', text: setText(e) }), h('span', { class: 'time', text: timeLabel(e.ts) }),
         h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Einheit ' + (i + 1) + ' entfernen', text: '×', onclick: function () {
-          var copy = Object.assign({}, e);
-          removeEntries([e.id]); renderEx();
-          toast('Einheit entfernt', 'Rückgängig', function () { state.entries.push(copy); saveLocal(); renderEx(); });
+          askDelete('Diese Einheit wirklich löschen?', function () { removeEntries([e.id]); renderEx(); });
         } }));
     });
     var kids = [
@@ -1821,9 +1848,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       !logged.length && item ? h('button', {
         type: 'button', class: 'linkbtn', style: 'align-self:center;margin-top:6px', text: 'Aus diesem Training entfernen',
         onclick: function () {
-          var s = sessionOf(T());
-          saveSession({ type: s.type, items: s.items.filter(function (x) { return x.m !== m.id; }) });
-          go('session');
+          askDelete('Diese Übung wirklich aus dem Training entfernen?', function () {
+            var s = sessionOf(T());
+            saveSession({ type: s.type, items: s.items.filter(function (x) { return x.m !== m.id; }) });
+            go('session');
+          }, 'Entfernen');
         }
       }) : null
     ];
@@ -1932,9 +1961,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       !logged.length && item ? h('button', {
         type: 'button', class: 'linkbtn', style: 'align-self:center;margin-top:6px', text: 'Aus diesem Training entfernen',
         onclick: function () {
-          var s = sessionOf(T());
-          saveSession({ type: s.type, items: s.items.filter(function (x) { return x.m !== m.id; }) });
-          go('session');
+          askDelete('Diese Übung wirklich aus dem Training entfernen?', function () {
+            var s = sessionOf(T());
+            saveSession({ type: s.type, items: s.items.filter(function (x) { return x.m !== m.id; }) });
+            go('session');
+          }, 'Entfernen');
         }
       }) : null
     ];
@@ -2021,6 +2052,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   var FIELDS = [
     { id: 'd-weight', get: function (d) { return d.bodyWeight; }, set: function (k, v) { patchDay(k, { bodyWeight: v }); }, min: 20, max: 400 },
     { id: 'd-kcal', get: function (d) { return d.kcalStrength; }, set: function (k, v) { patchDay(k, { kcalStrength: v }); }, min: 1, max: 5000, int: true },
+    { id: 'd-bb', get: function (d) { return d.bodyBattery; }, set: function (k, v) { patchDay(k, { bodyBattery: v }); }, min: 0, max: 100, int: true },
     { id: 'd-drink', get: function (d) { return d.drinkMl; }, set: function (k, v) { patchDay(k, { drinkMl: v }); }, min: 1, max: 10000, int: true }
   ];
   function readField(f) {
@@ -2090,10 +2122,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
             h('button', {
               type: 'button', class: 'iconbtn', 'aria-label': 'Satz ' + (i + 1) + ' bei ' + (m ? m.name : 'Übung') + ' entfernen', text: '×',
               onclick: function () {
-                var copy = Object.assign({}, e);
-                removeEntries([e.id]);
-                renderDay();
-                toast('Satz entfernt', 'Rückgängig', function () { state.entries.push(copy); saveLocal(); renderDay(); });
+                askDelete('Diesen Satz wirklich löschen?', function () { removeEntries([e.id]); renderDay(); });
               }
             }));
         })));
@@ -2168,7 +2197,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         }
         return h('div', { class: 'srow', style: '--cols:' + cols },
           h('span', { class: 'n', text: String(si + 1) }), rin, kin,
-          h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Satz ' + (si + 1) + ' entfernen', text: '×', onclick: function () { it.sets.splice(si, 1); renderBf(); } }));
+          h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Satz ' + (si + 1) + ' entfernen', text: '×', onclick: function () { askDelete('Diesen Satz wirklich löschen?', function () { it.sets.splice(si, 1); renderBf(); }); } }));
       });
       return h('section', { class: 'card' },
         h('div', { class: 'exhead' }, photoEl(m, 'photo'), h('div', null, h('h3', { text: mLabel(m) }))),
@@ -2181,7 +2210,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
           } }),
           h('span', { text: it.sets.length + (it.sets.length === 1 ? ' Satz' : ' Sätze') })),
         h('div', { style: 'text-align:center;margin-top:6px' },
-          h('button', { type: 'button', class: 'linkbtn', text: 'Übung entfernen', onclick: function () { bf.items.splice(ix, 1); renderBf(); } })));
+          h('button', { type: 'button', class: 'linkbtn', text: 'Übung entfernen', onclick: function () { askDelete('Diese Übung wirklich entfernen?', function () { bf.items.splice(ix, 1); renderBf(); }, 'Entfernen'); } })));
     }));
   }
   function saveBf() {
@@ -2431,6 +2460,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       if (o.kc > 0) p.push(fmt(o.kc) + ' kcal');
       return (mm ? mm.name : 'Cardio') + ' ' + p.join(' · ');
     });
+    var bbk = dayKeys.filter(function (k) { return num(state.days[k].bodyBattery) != null; });
+    var bbl = $('bb-line');
+    if (bbk.length) {
+      var bbs = bbk.reduce(function (a, k) { return a + state.days[k].bodyBattery; }, 0) / bbk.length;
+      bbl.textContent = isDay ? 'Body Battery: ' + fmt(state.days[bbk[0]].bodyBattery) : 'Body Battery im Schnitt: ' + fmt(Math.round(bbs)) + ' (' + bbk.length + (bbk.length === 1 ? ' Tag' : ' Tage') + ' eingetragen)';
+      bbl.hidden = false;
+    } else { bbl.textContent = ''; bbl.hidden = true; }
     bike.hidden = !bp.length;
     bike.textContent = bp.length ? 'Cardio: ' + bp.join('; ') : '';
 
@@ -2584,15 +2620,16 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       return h('div', { class: 'addrow' }, h('span', { class: 'small muted', text: 'Hinzufügen zu:' }), mk('gym', 'Gym', 'Gym ✓'), mk('home', 'Zuhause', 'Zuhause ✓'), dBtn);
     };
     box.replaceChildren.apply(box, [tools, cnt].concat(shown.map(function (m) {
-      var n = state.entries.filter(function (e) { return e.m === m.id; }).length, armed = false, del = null;
+      var n = state.entries.filter(function (e) { return e.m === m.id; }).length, del = null;
       if (m.custom) {
         del = h('button', { type: 'button', class: 'btn danger', text: 'Entfernen' });
         del.addEventListener('click', function () {
-          if (!armed) { armed = true; del.textContent = 'Wirklich entfernen?'; setTimeout(function () { armed = false; del.textContent = 'Entfernen'; }, 4000); return; }
-          state.custom = state.custom.filter(function (x) { return x.id !== m.id; });
-          state.plan = state.plan.filter(function (p) { return p.m !== m.id; });
-          state.planHome = state.planHome.filter(function (p) { return p.m !== m.id; });
-          saveLocal(); renderSettings();
+          askDelete(mLabel(m) + ' wirklich entfernen?' + (n ? ' Die gespeicherten Einträge bleiben erhalten, werden aber nicht mehr zugeordnet.' : ''), function () {
+            state.custom = state.custom.filter(function (x) { return x.id !== m.id; });
+            state.plan = state.plan.filter(function (p) { return p.m !== m.id; });
+            state.planHome = state.planHome.filter(function (p) { return p.m !== m.id; });
+            saveLocal(); renderSettings();
+          }, 'Entfernen');
         });
       }
       var info = [];
@@ -2659,7 +2696,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       if (mode === 'weight') cells.push(mk('kg', m.db ? 'kg je Hantel' : 'kg', p.kg, 500));
       return h('div', { class: 'pl' },
         h('div', { class: 'plhead' }, h('b', { text: mLabel(m) }),
-          h('button', { type: 'button', class: 'iconbtn sm', 'aria-label': mLabel(m) + ' aus dem Training nehmen', text: '×', onclick: function () { setList(getList().filter(function (x) { return x.m !== p.m; })); saveLocal(); renderPlanEditor(kind); } })),
+          h('button', { type: 'button', class: 'iconbtn sm', 'aria-label': mLabel(m) + ' aus dem Training nehmen', text: '×', onclick: function () { askDelete(mLabel(m) + ' wirklich aus dem Training entfernen?', function () { setList(getList().filter(function (x) { return x.m !== p.m; })); saveLocal(); renderPlanEditor(kind); }, 'Entfernen'); } })),
         cells.length ? h('div', { class: 'vals', style: '--cols:' + cells.length }, cells) : h('p', { class: 'small muted', text: 'Cardio: Dauer und Strecke trägst du beim Training ein.' }));
     });
     box.replaceChildren(
