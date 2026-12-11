@@ -459,6 +459,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       <h2>Letztes Training</h2>
       <p id="last-text"></p>
       <div class="figs sm" id="last-figs"></div>
+      <button type="button" class="btn block" id="last-open" style="margin-top:10px">Ansehen und Zeiten ändern</button>
     </section>
     <section class="card" id="month-card" aria-label="Dieser Monat" hidden>
       <h2 id="month-title">Dieser Monat</h2>
@@ -615,6 +616,18 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   <section class="screen" id="scr-settings" aria-label="Einstellungen" hidden>
     <header class="top"><h1>Einstellungen</h1></header>
 
+    <details class="card rowd" id="set-long">
+      <summary><span class="rt">Hinweis bei langem Training</span><span class="rv" id="long-val"></span></summary>
+      <div class="rbody">
+        <div class="stepper">
+          <button type="button" class="btn" id="long-minus" aria-label="15 Minuten weniger">−</button>
+          <input id="s-long" type="text" inputmode="numeric" autocomplete="off" aria-label="Grenze in Minuten">
+          <span class="small muted">Min.</span>
+          <button type="button" class="btn" id="long-plus" aria-label="15 Minuten mehr">+</button>
+        </div>
+        <p class="small muted">Läuft ein Training länger, fragt die App, ob du vergessen hast, es zu beenden.</p>
+      </div>
+    </details>
     <details class="card rowd" id="set-rest">
       <summary><span class="rt">Satzpause</span><span class="rv" id="rest-val"></span></summary>
       <div class="rbody">
@@ -701,7 +714,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         <details class="qa"><summary>Wie finde ich eine Übung und wie füge ich sie hinzu?</summary><p>Öffne in den Einstellungen „Alle Übungen und Geräte“. Wähle oben die Muskelgruppe, dann siehst du nur die passenden Übungen. Tippe eine Übung an, dann erscheinen Foto, Beschreibung und die Knöpfe „Zu Gym“, „Zu Zuhause“ und „Zu Tag“. Den Tag wählst du oben in der Liste.</p></details>
         <details class="qa"><summary>Wie stelle ich ein Training für einen bestimmten Tag zusammen?</summary><p>Wähle in „Alle Übungen und Geräte“ oben den Tag und tippe bei den Übungen auf „Zu Tag“. An diesem Tag steht beim Start „Training für heute“ ganz oben. Alle Tage mit Übungen siehst du auch unter „Training planen“.</p></details>
         <details class="qa"><summary>Wie plane ich ein Training mit Erinnerung?</summary><p>Auf der Startseite tippst du „Training planen“, oder du tippst im Kalender auf einen Tag in der Zukunft. Wähle Uhrzeit und Art. Mit „In Kalender“ legst du einen Termin mit Erinnerung 30 Minuten vorher in den iPhone-Kalender.</p></details>
-        <details class="qa"><summary>Wie beende ich das Training?</summary><p>Tippe „Training beenden“. Start, Ende und Dauer speichert die App für den Tag.</p></details>
+        <details class="qa"><summary>Wie beende ich das Training?</summary><p>Tippe „Training beenden“. Start, Ende und Dauer speichert die App für den Tag. Danach steht es auf der Startseite sofort unter „Letztes Training“, und ein für diesen Tag geplantes Training ist automatisch abgehakt.</p></details>
+        <details class="qa"><summary>Ich habe vergessen, das Training zu beenden. Was nun?</summary><p>Auf der Startseite tippst du bei „Letztes Training“ auf „Ansehen und Zeiten ändern“, oder du wählst den Tag im Kalender. Unter „Zeiten von Hand eintragen“ stellst du Beginn und Ende richtig. Läuft ein Training länger als eingestellt (Standard 2 Stunden), fragt die App von selbst nach. Die Grenze änderst du in den Einstellungen.</p></details>
         <details class="qa"><summary>Ich habe ein Training vergessen. Kann ich es nachtragen?</summary><p>Ja. Im Kalender wählst du den Tag und tippst „Training nachtragen“. Dort suchst du die Übungen nach Muskelgruppe aus, trägst Sätze ein und kannst Beginn und Ende dazuschreiben. Cardio-Geräte trägst du am Trainingstag selbst ein.</p></details>
         <details class="qa"><summary>Was sind die Tageswerte?</summary><p>Auf der Startseite tippst du „Tageswerte heute“. Dort trägst du Körpergewicht, Body Battery (0 bis 100, von deiner Garmin), getrunkene Milliliter und die Kalorien des Krafttrainings ein. Sie werden pro Tag gespeichert.</p></details>
         <details class="qa"><summary>Wie trage ich Cardio ein (Fahrrad, Laufband, Crosstrainer, Rudern)?</summary><p>Cardio-Geräte sind normale Übungen in der Gruppe „Cardio“. Wähle sie beim Training starten oder füge sie zu Gym, Zuhause oder einem Tag hinzu. Tippe das Gerät an und trage Dauer, Strecke und, wenn du magst, Watt und Kalorien ein. Die Kalorien zählen zu den Tageskalorien. Weitere Cardio-Geräte legst du unter „Neue Übung oder neues Gerät“ mit der Art „Cardio“ an.</p></details>
@@ -712,7 +726,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         <details class="qa"><summary>Funktioniert die App auch auf Android?</summary><p>Ja, sie ist eine normale Web-App und läuft in Chrome. Die Sicherung als Datei landet im Teilen-Menü oder im Ordner „Downloads“. Die Erinnerung in der Kalenderdatei hängt von deiner Kalender-App ab, und Ton und „Bildschirm an“ hängen vom Browser ab. Deine Daten liegen pro Gerät, auf dem Handy deiner Familie startet die App also leer.</p></details>
       </div>
     </details>
-    <p class="verline">Kasi · Version 9</p>
+    <p class="verline">Kasi · Version 9.1</p>
   </section>
 </div>
 
@@ -990,7 +1004,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   var now0 = new Date();
   var state = {
     custom: [], entries: [], days: {}, plan: [], planHome: [], planned: [], planSel: null, dayPlans: {}, listCats: [], listDate: null,
-    settings: { restSec: 90, sound: true, awake: true, v: SETTINGS_V }, rest: null,
+    settings: { restSec: 90, sound: true, awake: true, longMin: 120, v: SETTINGS_V }, rest: null,
     day: dayKey(now0), dayAuto: true, screen: 'home', tab: 'home', back: 'home',
     range: 7, cbRange: 7, calY: now0.getFullYear(), calM: now0.getMonth(),
     ex: null, draft: {}, nsets: {}, pick: { sel: [], cats: [], mode: 'new' }, planCats: { gym: [], home: [] }, bf: null
@@ -1149,7 +1163,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       var rs = Math.round(Number(d.settings.restSec));
       if (!(rs >= 10 && rs <= 900)) rs = 90;
       if (!d.settings.v && rs === 120) rs = 90;
-      state.settings = { restSec: rs, sound: d.settings.sound !== false, awake: d.settings.awake !== false, v: SETTINGS_V };
+      var lm = Math.round(Number(d.settings.longMin));
+      if (!(lm >= 30 && lm <= 600)) lm = 120;
+      state.settings = { restSec: rs, sound: d.settings.sound !== false, awake: d.settings.awake !== false, longMin: lm, v: SETTINGS_V };
     }
     if (migrated) saveLocal();
   }
@@ -1223,10 +1239,22 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   }
 
   var toastTimer;
+  function askChoice(msg, yesLabel, yesFn, noLabel, noFn) {
+    var box = $('confirm'), yes = $('confirm-yes'), no = $('confirm-no');
+    $('confirm-msg').textContent = msg;
+    yes.textContent = yesLabel; no.textContent = noLabel;
+    yes.classList.remove('danger');
+    box.hidden = false;
+    function close() { box.hidden = true; yes.onclick = null; no.onclick = null; box.onclick = null; yes.classList.add('danger'); no.textContent = 'Abbrechen'; }
+    yes.onclick = function () { close(); yesFn(); };
+    no.onclick = function () { close(); if (noFn) noFn(); };
+    yes.focus();
+  }
   function askDelete(msg, fn, yesLabel) {
     var box = $('confirm'), yes = $('confirm-yes'), no = $('confirm-no');
     $('confirm-msg').textContent = msg;
     yes.textContent = yesLabel || 'Löschen';
+    no.textContent = 'Abbrechen'; yes.classList.add('danger');
     box.hidden = false;
     function close() { box.hidden = true; yes.onclick = null; no.onclick = null; box.onclick = null; document.removeEventListener('keydown', key); }
     function key(ev) { if (ev.key === 'Escape') close(); }
@@ -1429,7 +1457,32 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       w.release().catch(function () {});
     }
   }
+  var staleAsked = false;
+  function checkLong() {
+    if (document.hidden || !$('confirm').hidden) return;
+    var k = T(), d = dayRec(k), now = Date.now();
+    if (d.start && !d.end) {
+      var st = new Date(d.start).getTime(), lim = (state.settings.longMin || 120) * 60000;
+      if (now - st < lim || now < (Number(d.longOk) || 0)) return;
+      askChoice('Dein Training läuft schon ' + fmtDur(now - st) + ' – hast du vergessen, es zu beenden?',
+        'Beenden', function () {
+          state.openManual = true;
+          endTraining();
+          toast('Training beendet. Stimmt die Endzeit nicht, trag sie unter „Zeiten von Hand eintragen“ ein.');
+        },
+        'Läuft noch', function () { patchDay(k, { longOk: Date.now() + 3600000 }); });
+      return;
+    }
+    if (staleAsked) return;
+    var open = Object.keys(state.days).filter(function (x) { return x < k && state.days[x].start && !state.days[x].end; }).sort().pop();
+    if (!open) return;
+    staleAsked = true;
+    askChoice('Dein Training vom ' + dayLong(open) + ' wurde nicht beendet. Willst du jetzt die Zeiten eintragen?',
+      'Zeiten eintragen', function () { state.day = open; state.dayAuto = false; state.openManual = true; go('day', { back: 'home' }); },
+      'Später', null);
+  }
   function tick() {
+    checkLong();
     if (!document.hidden) {
       document.querySelectorAll('.js-timer[data-start]').forEach(function (el) {
         var t = fmtClock(Date.now() - Number(el.getAttribute('data-start')));
@@ -1518,7 +1571,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     if (d.start && !d.end) go('session'); else go('choose');
   }
   function endTraining() {
-    patchDay(T(), { end: new Date().toISOString() });
+    patchDay(T(), { end: new Date().toISOString(), longOk: null });
     stopRest();
     syncWake();
     state.day = T(); state.dayAuto = true;
@@ -1579,11 +1632,18 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     var days = {};
     state.entries.forEach(function (e) { days[dayKey(e.ts)] = 1; });
     Object.keys(state.days).forEach(function (x) { if (state.days[x].start) days[x] = 1; });
-    var prev = Object.keys(days).filter(function (x) { return x < k; }).sort().pop();
+    var runningToday = !!(d.start && !d.end);
+    var prev = Object.keys(days).filter(function (x) { return x < k || (x === k && !runningToday); }).sort().pop();
     $('last-card').hidden = !prev;
     if (prev) {
-      var pd = dayRec(prev), parts = [dayLong(prev)];
-      if (pd.start && pd.end) parts.push(fmtDur(new Date(pd.end) - new Date(pd.start)));
+      var pd = dayRec(prev), parts = [prev === k ? 'Heute, ' + dayLong(prev).replace(/^[^,]*, /, '') : dayLong(prev)], tooLong = false;
+      if (pd.start && pd.end) {
+        var pms = new Date(pd.end) - new Date(pd.start);
+        parts.push(fmtDur(pms));
+        tooLong = pms > (state.settings.longMin || 120) * 60000;
+      }
+      $('last-open').textContent = tooLong ? 'Ungewöhnlich lang – Zeiten prüfen' : 'Ansehen und Zeiten ändern';
+      $('last-open').onclick = function () { state.day = prev; state.dayAuto = prev === T(); state.openManual = true; go('day', { back: 'home' }); };
       var pe = entriesOn(prev), n = pe.filter(function (e) { return !isCardio(e); }).length;
       if (n) parts.push(n + (n === 1 ? ' Satz' : ' Sätze'));
       if (pe.length > n) parts.push('Cardio');
@@ -1606,9 +1666,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   /* ---------- Training planen ---------- */
   function upcoming() {
     var t = T();
-    return state.planned.filter(function (p) { return p.date >= t; }).sort(function (a, b) { return (a.date + a.time) < (b.date + b.time) ? -1 : 1; });
+    return state.planned.filter(function (p) { return p.date >= t && !planDone(p); }).sort(function (a, b) { return (a.date + a.time) < (b.date + b.time) ? -1 : 1; });
   }
   function plannedOn(k) { return state.planned.filter(function (p) { return p.date === k; }); }
+  function planDone(p) {
+    var d = dayRec(p.date);
+    if (d.start) return !!d.end;
+    return entriesOn(p.date).length > 0;
+  }
   function planText(p) { return dayLabel(p.date) + ' · ' + p.time + ' Uhr · ' + TYPE_LABEL[p.type]; }
   function icsFor(p) {
     var z = function (n) { return String(n).padStart(2, '0'); };
@@ -1636,8 +1701,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   function renderPlanCard() {
     var box = $('plan-card'), list = upcoming().slice(0, 3);
     var kids = [h('h2', { text: 'Geplant' })];
+    plannedOn(T()).filter(planDone).forEach(function (p) {
+      kids.push(h('p', { class: 'plrow' }, h('span', null, h('b', { text: '✓ ' + planText(p) + ' · erledigt' }))));
+    });
     if (list.length) list.forEach(function (p) { kids.push(h('p', { class: 'plrow' }, h('span', null, h('b', { text: planText(p) })))); });
-    else kids.push(h('p', { class: 'small muted', text: 'Noch kein Training geplant.' }));
+    else if (kids.length < 2) kids.push(h('p', { class: 'small muted', text: 'Noch kein Training geplant.' }));
     kids.push(h('button', { type: 'button', class: 'btn block', style: 'margin-top:8px', text: 'Training planen', onclick: function () { state.planSel = null; go('plan'); } }));
     box.replaceChildren.apply(box, kids);
   }
@@ -1705,7 +1773,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         h('span', null, h('b', { text: title }), h('span', { class: 'small muted', text: sub })),
         h('span', { class: 'chev', 'aria-hidden': 'true', text: '›' }));
     }
-    var box = $('choices'), todayPlan = plannedOn(T());
+    var box = $('choices'), todayPlan = plannedOn(T()).filter(function (p) { return !planDone(p); });
     var dp = dayItems(T());
     box.replaceChildren.apply(box, [
       dp.length ? choice('free', 'Training für heute', dp.length + (dp.length === 1 ? ' Übung' : ' Übungen') + ', von dir zusammengestellt', function () { startTraining('free', dp); }) : null,
@@ -2008,7 +2076,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     } else if (d.start && d.end) {
       var ms = new Date(d.end) - new Date(d.start);
       parts.push(h('div', { class: 'stack' },
-        h('div', null, h('div', { class: 'tline' }, h('span', { class: 'timer', text: fmtDur(ms) })), h('p', { class: 'muted num', text: timeLabel(d.start) + ' bis ' + timeLabel(d.end) + ' Uhr' })),
+        h('div', null, h('div', { class: 'tline' }, h('span', { class: 'timer', text: fmtDur(ms) })), h('p', { class: 'muted num', text: timeLabel(d.start) + ' bis ' + timeLabel(d.end) + ' Uhr' }),
+          ms > (state.settings.longMin || 120) * 60000 ? h('p', { class: 'small', text: 'Ungewöhnlich lang. Vergessen zu beenden? Unten unter „Zeiten von Hand eintragen“ korrigierst du Beginn und Ende.' }) : null),
         feedbackBlock(k),
         isToday ? h('button', { type: 'button', class: 'btn', text: 'Weitermachen (Ende zurücknehmen)', onclick: resumeTraining }) : null));
     } else {
@@ -2021,8 +2090,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     var tStart = h('input', { id: 't-start', type: 'time' }), tEnd = h('input', { id: 't-end', type: 'time' });
     if (d.start) tStart.value = inputTime(d.start);
     if (d.end) tEnd.value = inputTime(d.end);
-    var tMsg = h('p', { class: 'msg', role: 'alert' });
-    parts.push(h('details', { class: 'manual' },
+    var tMsg = h('p', { class: 'msg', role: 'alert' }), manualDet;
+    parts.push(manualDet = h('details', { class: 'manual' },
       h('summary', { text: 'Zeiten von Hand eintragen' }),
       h('div', { class: 'grid2' },
         h('div', { class: 'field' }, h('label', { for: 't-start', text: 'Beginn' }), tStart),
@@ -2034,11 +2103,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
           if (!tStart.value || !tEnd.value) { tMsg.textContent = 'Bitte Beginn und Ende eintragen.'; return; }
           var s = new Date(k + 'T' + tStart.value + ':00'), e = new Date(k + 'T' + tEnd.value + ':00');
           if (isNaN(s) || isNaN(e) || e <= s) { tMsg.textContent = 'Das Ende muss nach dem Beginn liegen.'; return; }
-          patchDay(k, { start: s.toISOString(), end: e.toISOString() });
+          patchDay(k, { start: s.toISOString(), end: e.toISOString(), longOk: null });
           renderTrain();
           toast('Zeiten gespeichert');
         }
       })));
+    if (state.openManual) { manualDet.open = true; state.openManual = false; }
     if (!(d.start && !d.end && isToday)) {
       parts.push(h('button', { type: 'button', class: 'btn block', style: 'margin-top:10px', text: 'Training nachtragen', onclick: function () {
         state.bf = { day: k, items: [], start: '', end: '' };
@@ -2349,7 +2419,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
           type: 'button', class: cls.join(' '), 'aria-label': dayLong(key) + (trained ? ', Training eingetragen' : other ? ', Tageswerte eingetragen' : '') + (plannedOn(key).length ? ', Training geplant' : key > t ? ', tippen zum Planen' : ''),
           'aria-current': key === state.day ? 'date' : null,
           onclick: function () { if (key > t) { state.planSel = { date: key, time: '10:00', type: 'gym' }; go('plan', { tab: 'cal' }); return; } state.day = key; state.dayAuto = key === T(); go('day', { tab: 'cal', back: 'cal' }); }
-        }, String(dd), trained ? h('i') : other ? h('i', { class: 'hollow' }) : plannedOn(key).length ? h('i', { class: 'plan' }) : null));
+        }, String(dd), trained ? h('i') : other ? h('i', { class: 'hollow' }) : plannedOn(key).filter(function (p) { return !planDone(p); }).length ? h('i', { class: 'plan' }) : null));
       })(d);
     }
     $('cal').replaceChildren.apply($('cal'), cells);
@@ -2550,6 +2620,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     $('s-sound').checked = s.sound;
     $('s-awake').checked = s.awake;
     $('rest-val').textContent = fmtMS(s.restSec * 1000);
+    if (document.activeElement !== $('s-long')) $('s-long').value = String(s.longMin);
+    $('long-val').textContent = fmtDur(s.longMin * 60000);
   }
   function bindSettings() {
     $('s-rest').addEventListener('input', function () {
@@ -2573,6 +2645,24 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     $('s-sound').addEventListener('change', function () { state.settings.sound = $('s-sound').checked; saveLocal(); });
     $('s-awake').addEventListener('change', function () { state.settings.awake = $('s-awake').checked; saveLocal(); syncWake(); });
     $('s-test').addEventListener('click', function () { unlockAudio(); beep(true); });
+    $('s-long').addEventListener('input', function () {
+      var inp = $('s-long'), v = parseInt(inp.value, 10), ok = isFinite(v) && v >= 30 && v <= 600;
+      inp.setAttribute('aria-invalid', ok || !inp.value.trim() ? 'false' : 'true');
+      if (!ok) return;
+      state.settings.longMin = v;
+      $('long-val').textContent = fmtDur(v * 60000);
+      saveLocal();
+    });
+    function stepLong(dv) {
+      var v = Math.min(600, Math.max(30, (parseInt($('s-long').value, 10) || state.settings.longMin) + dv));
+      $('s-long').value = String(v);
+      $('s-long').setAttribute('aria-invalid', 'false');
+      state.settings.longMin = v;
+      $('long-val').textContent = fmtDur(v * 60000);
+      saveLocal();
+    }
+    $('long-minus').addEventListener('click', function () { stepLong(-15); });
+    $('long-plus').addEventListener('click', function () { stepLong(15); });
   }
   function renderMachineList() {
     var box = $('machine-list');
